@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Help Desk | مدرّسك الكامل من الصفر إلى سوق العمل</title>
+<meta name="description" content="موقع عربي يعلّمك IT Help Desk خطوة بخطوة: وش تسوي، وين تلقاه، كيف تطبّق، مع لابات وتمارين ومشاريع حتى الجاهزية للوظيفة.">
+<style>
+:root{--bg:#0b1220;--card:#111a2e;--card2:#16233d;--line:#233656;--text:#eaf2ff;--muted:#9db0cc;--blue:#2f8cff;--cyan:#22d3ee;--green:#34d399;--orange:#fbbf24;--red:#fb7185;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.9}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.logo{font-weight:900;font-size:21px}.logo span{color:var(--cyan)}
+nav{display:flex;gap:16px;font-size:14px;color:var(--muted);flex-wrap:wrap}nav a:hover{color:#fff}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#04111f!important;font-weight:800;padding:11px 22px;border-radius:999px;border:0;cursor:pointer;font-family:inherit}
+.btn.alt{background:transparent;color:var(--text)!important;border:1px solid var(--line)}
+.hero{padding:64px 0 20px;text-align:center;background:radial-gradient(850px 420px at 50% -10%,#1d4ed866,transparent)}
+.badge{display:inline-block;border:1px solid var(--line);background:#132845;color:var(--cyan);padding:6px 16px;border-radius:999px;font-size:13px;font-weight:700}
+h1{font-size:clamp(32px,6vw,56px);line-height:1.3;margin:16px 0 10px}h1 em{font-style:normal;color:var(--cyan)}
+.sub{color:var(--muted);font-size:18px;max-width:860px;margin:auto}
+section{padding:38px 0}h2{font-size:30px;margin-bottom:8px}.lead{color:var(--muted);margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.bar{height:14px;background:#0a1526;border-radius:999px;overflow:hidden;margin:12px 0}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:.5s}
+.steps{counter-reset:st;list-style:none;margin:10px 0}.steps li{counter-increment:st;position:relative;padding:10px 52px 10px 12px;background:var(--card2);border:1px solid var(--line);border-radius:12px;margin-bottom:9px;color:#dbeafe}
+.steps li::before{content:counter(st);position:absolute;right:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border-radius:999px;background:#12325c;color:var(--cyan)}
+.tag.g{background:#0f3428;color:var(--green)}.tag.o{background:#3a2b08;color:var(--orange)}.tag.p{background:#2e1a47;color:#c4b5fd}
+code,.kbd{font-family:Consolas,monospace;direction:ltr;background:#0a1526;border:1px solid var(--line);padding:1px 8px;border-radius:6px;font-size:13.5px;display:inline-block}
+.note{border-right:4px solid var(--orange);background:#2a2110;color:#fde68a;padding:14px 18px;border-radius:10px;margin:14px 0}
+.note.ok{border-color:var(--green);background:#0f2e23;color:#a7f3d0}.note.bad{border-color:var(--red);background:#331320;color:#fecdd3}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:0;margin-bottom:18px;overflow:hidden}
+.lesson>header{padding:22px 24px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.lesson:hover{border-color:var(--blue)}
+.lesson h3{font-size:21px;margin:8px 0 4px}.body{display:none;padding:0 24px 24px}.lesson.open .body{display:block}
+.body h4{margin:20px 0 7px;color:var(--cyan);font-size:16px}.body p,.body li{color:var(--muted)}
+.body ul{margin:6px 20px}.mini{background:var(--card2);border:1px dashed var(--line);border-radius:12px;padding:14px 18px;margin-top:12px}
+.labdone{display:flex;gap:9px;align-items:center;background:#0f2e23;border:1px solid #14532d;padding:12px 14px;border-radius:12px;margin-top:16px;cursor:pointer;font-weight:700}
+.labdone input{width:19px;height:19px;accent-color:var(--green)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:14px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:right}th{background:var(--card2);color:var(--cyan)}td{color:var(--muted)}td b{color:var(--text)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:800}details p,details li{color:var(--muted)}details ul,details ol{margin:8px 20px}
+.quizQ{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.opts{display:grid;gap:8px;margin-top:12px}.opt{border:1px solid var(--line);background:var(--card2);color:var(--text);padding:11px 14px;border-radius:10px;cursor:pointer;text-align:right;font-family:inherit}
+.opt.correct{background:#0f3d2c;border-color:var(--green)}.opt.wrong{background:#3d1620;border-color:var(--red)}
+.week{background:var(--card);border-top:4px solid var(--blue);border-radius:14px;padding:18px}.week:nth-child(2n){border-top-color:var(--cyan)}.week:nth-child(3n){border-top-color:var(--green)}
+.week p,.week li{color:var(--muted);font-size:14.5px}.week ul{margin:6px 18px}
+.ytfacade{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid var(--line);background:#000}
+.ytfacade img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;opacity:.92}
+.ytfacade .play{position:absolute;inset:0;display:grid;place-items:center;font-size:54px;color:#fff;text-shadow:0 4px 24px #000}
+.ytfacade iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vidlink{display:inline-block;margin:6px 6px 0 0;background:#3b0764;color:#e9d5ff;border:1px solid #6d28d9;padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px}
+.vidlink:hover{background:#6d28d9;color:#fff}
+.cert{display:inline-block;background:#2e1a47;color:#c4b5fd;font-size:12px;font-weight:800;padding:4px 11px;border-radius:999px;margin-top:8px}
+.lq{background:#0d1b31;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.lq .opt{width:100%;margin-top:7px}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 14px;font-family:inherit;margin:6px 0 12px}
+label.fl{font-weight:700;font-size:14px;color:var(--muted)}
+.flash{background:linear-gradient(145deg,#16233d,#111a2e);border:2px dashed var(--blue);border-radius:20px;min-height:200px;display:grid;place-items:center;text-align:center;padding:26px;cursor:pointer}
+.flash .back{display:none}.flash.flipped .front{display:none}.flash.flipped .back{display:block}
+.term{font-family:Consolas,monospace;direction:ltr;color:var(--cyan);font-weight:700}
+@media(max-width:720px){nav{display:none}}
+@media print{body{background:#fff;color:#111}.top,nav,footer,.btn,#extraTools,section:not(#cvSec){display:none!important}.card,.lesson,details{border:1px solid #ccc;background:#fff;color:#111}.lead,p,li,td{color:#333!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+<div class="logo">💻 IT <span>Help Desk</span></div>
+<nav><a href="#start">ابدأ من هنا</a><a href="#lab">مختبرك</a><a href="#plan">خطة 12 أسبوع</a><a href="#lessons">الدروس المفصلة</a><a href="#videos">🎬 فيديوهات</a><a href="#projects">مشاريع عملية</a><a href="#extra">🎯 تدريب إضافي</a><a href="#quiz">اختبار</a><a href="#job">الوظيفة</a></nav>
+<a class="btn" href="#start">أول خطوة ▶</a>
+</div></header>
+
+<div class="wrap">
+<!-- HERO -->
+<section class="hero">
+<span class="badge">مدرّسك الكامل • خطوة بخطوة • بالعربي</span>
+<h1>تعلّم IT Help Desk<br><em>كأن عندي مدرّب بجنبك</em></h1>
+<p class="sub">مو كلام وملخصات. كل درس هنا يقولك: <b style="color:#fff">الهدف، وش تسوي بالضبط، وين تلقاه في الويندوز، جرّب بنفسك، الأخطاء الشائعة، وتمرين تخلّصه قبل ما تنتقل للبعده.</b> اعتمد على الموقع فقط وامشِ عليه بالترتيب.</p>
+<div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap">
+<a class="btn" href="#start">🚀 ابدأ الدرس الأول الحين</a><a class="btn alt" href="#projects">شوف المشاريع العملية</a>
+</div>
+</section>
+
+<!-- HOW TO USE -->
+<section id="start">
+<h2>📌 قبل أي شي — كيف تستخدم هذا الموقع؟</h2>
+<p class="lead">اقرأ هذي القواعد، لأنها الفرق بين اللي يتعلم فعلًا واللي يقرأ وينسى:</p>
+<div class="grid">
+<div class="card"><span class="tag">قاعدة 1</span><h3>لا تقرأ بدون ما تطبّق</h3><p>كل "جرّب بنفسك" و"تمرين" لازم تسويه في نفس اليوم على جهاز افتراضي. لو ما طبّقت، الدرس ما انحسب خلّصته.</p></div>
+<div class="card"><span class="tag">قاعدة 2</span><h3>رتّب على المنهج</h3><p>الدرس 5 يعتمد على 3 و4. لا تقفز للسيرفرات وانت ما تعرف ipconfig. الترتيب = خارطة الطريق تحت.</p></div>
+<div class="card"><span class="tag">قاعدة 3</span><h3>وقت يومي ثابت</h3><p>45–90 دقيقة يوميًا أسبوعيًا أفضل من 8 ساعات مرة بالأسبوع. حدّد وقتك وعلّق عليه في جوالك.</p></div>
+<div class="card"><span class="tag o">قاعدة 4</span><h3>علّم على الدرس بعد التمرين</h3><p>في آخر كل درس مربع "خلّصت التمرين". لا تعلّمه إلا اذا سويته فعليًا. تقدّمك يظهر فوق ويتحفظ في جهازك.</p></div>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h3>📈 تقدّمك في المنهج كامل</h3>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<b id="pct">0%</b> <span style="color:var(--muted)" id="count"></span>
+<p style="color:var(--muted);margin-top:8px">التقدّم محسوب على الدروس الـ18 المفصلة تحت فقط.</p>
+</div>
+</section>
+
+<!-- LAB SETUP -->
+<section id="lab">
+<h2>🧪 جهّز مختبرك — أهم خطوة في اليوم الأول</h2>
+<p class="lead">بتتعلم على أجهزة افتراضية (كمبيوتر داخل كمبيوتر) عشان تكسّر وتخرب وتعيد بدون ما تأثر على جهازك الحقيقي. هذا بالضبط اللي بيسوونه المحترفين.</p>
+
+<div class="card">
+<h3>الخطوة 1 — نزّل البرنامجين هذي (من مواقعها الرسمية، اكتب الاسم في قوقل)</h3>
+<ol class="steps">
+<li><b>Oracle VirtualBox</b> — بحث قوقل: <code>VirtualBox download</code> وادخل موقع oracle الرسمي، نزّل نسخة ويندوز، ثبّتها Next → Next → Finish.</li>
+<li><b>Windows 11 ISO</b> — بحث قوقل: <code>Microsoft download Windows 11</code> وادخل صفحة مايكروسوفت الرسمية، اختر "Download Windows 11 Disk Image (ISO)" ونزّل الملف (حجمه حوالي 5-6 GB، يحتاج نت قوي ومساحة).</li>
+<li><b>(بعدين بالمرحلة 5) Windows Server 2022</b> — نفس موقع مايكروسوفت: نسخة Evaluation للتجريب 180 يوم، تكفيك للتعلم كامل.</li>
+</ol>
+<div class="note ok">✅ لا تحتاج تدفع شي ولا تنسخ ويندوز مقرصن. VirtualBox مجاني، وISO مايكروسوفت الرسمي مجاني للتنزيل، وServer Evaluation مجاني للتجريب.</div>
+
+<h3>الخطوة 2 — أنشئ أول جهاز افتراضي (Client)</h3>
+<ol class="steps">
+<li>افتح VirtualBox → <b>New</b> من فوق يسار.</li>
+<li>الاسم: <code>Win11-Client</code> — النوع: Microsoft Windows — النسخة: Windows 11 (64-bit) → Next.</li>
+<li>الذاكرة RAM: <b>4096 MB</b> على الأقل (لو جهازك 16GB حط 6GB: اكتب 6144).</li>
+<li>القرص الصلب: <b>Create a virtual hard disk now</b> → VDI → Dynamically allocated → الحجم <b>50 GB</b> → Create.</li>
+<li>بما انشئ الجهاز: اختره من القائمة → <b>Settings</b> → System → Processor: ارفع المعالجات إلى <b>2</b> (إذا جهازك يسمح).</li>
+<li><b>Settings → Storage</b> → تحت Controller IDE اختر Empty → جنبه أيقونة قرص → اختر ملف الـISO اللي نزّلته → OK.</li>
+<li>شغّل الجهاز ▶ Start. بيبدأ تثبيت ويندوز عادي — اتبع خطوات التثبيت (الدرس 3 يشرحها تفصيليًا). اختر <b>Custom</b> وكل شي افتراضي.</li>
+<li>بعد ما يفتح ويندوز داخل الجهاز الافتراضي لأول مرة: قفّل على الجهاز (لا تسكّره) عن طريق زر X → <b>Save the machine state</b> — هذي تسمى Snapshot حفظ حالة، ارجع لها في ثواني بدل إعادة التشغيل.</li>
+</ol>
+
+<h3>الخطوة 3 — ثبّت إضافات VirtualBox (يخلي الجهاز الافتراضي أسرع وسهل)</h3>
+<ol class="steps">
+<li>شغّل الجهاز الافتراضي → من قائمة VirtualBox فوق: <b>Devices → Insert Guest Additions CD Image</b>.</li>
+<li>داخل ويندوز الافتراضي بيظهر قرص جديد، افتحه وثبّت الملف اللي فيه (Next → Finish → Restart إذا طلب).</li>
+<li>النتيجة: تقدر تكبّر الشاشة بكامل جهازك، وينسخ/يلصق بين جهازك والافتراضي.</li>
+<li>اعمل أول <b>Snapshot</b>: من قائمة الجهاز الافتراضي Machine → Take Snapshot، سمّها <code>نظيف-بعد-التثبيت</code>. هذي شبكة أمانك طول التعلم.</li>
+</ol>
+
+<h3>الخطوة 4 — جدول مواصفات مختبرك الكامل (اللي بنبنيه خلال المنهج)</h3>
+<table>
+<tr><th>الجهاز</th><th>نظام التشغيل</th><th>RAM / معالج / قرص</th><th>ليش بنحتاجه؟</th><th>ننشئه في درس</th></tr>
+<tr><td><b>Win11-Client</b></td><td>Windows 11</td><td>4–6 GB / 2 / 50 GB</td><td>جهاز الموظف اللي بنصلّحه ونركّب عليه كل شي</td><td>الدرس 3</td></tr>
+<tr><td><b>WinSrv-DC</b></td><td>Windows Server 2022</td><td>4 GB / 2 / 60 GB</td><td>سيرفر الدومين والحسابات (Active Directory)</td><td>الدرس 12</td></tr>
+<tr><td><b>Ubuntu-Lab</b> (اختياري)</td><td>Ubuntu Desktop LTS</td><td>3 GB / 2 / 30 GB</td><td>أساسيات لينكس وأوامر الطرفية</td><td>الدرس 8</td></tr>
+</table>
+<div class="note bad">⚠️ خطأ شائع: تفرغ مساحة على جهازك الحقيقي بسرعة. الأجهزة الافتراضية تأكل مساحة. تراقب المساحة كل فترة وامسح Snapshots القديمة اللي ما تحتاجها من VirtualBox → Machine → Snapshots.</div>
+</div>
+</section>
+
+<!-- PLAN -->
+<section id="plan">
+<h2>🗓️ خطة 12 أسبوع — وش تسوي كل أسبوع بالضبط</h2>
+<p class="lead">افتراض واقعي: 6 أيام بالأسبوع × 45–90 دقيقة. لو وقتك أقل، مدّد الخطة — المهم الترتيب والتطبيق، مو السرعة.</p>
+<div class="road" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px">
+<div class="week"><b>الأسبوع 1</b><h3>المختبر + الأساس</h3><ul><li>جهّز VirtualBox وWin11-Client (فوق ☝)</li><li>الدرس 1: كيف يشتغل الكمبيوتر</li><li>الدرس 2: بيوس/UEFI والإقلاع</li></ul></div>
+<div class="week"><b>الأسبوع 2</b><h3>ويندوز بعمق (1)</h3><ul><li>الدرس 3: تثبيت ويندوز نظيف</li><li>الدرس 4: التعريفات والتحديثات</li><li>تمرين: فورمات وإعادة تثبيت كاملة</li></ul></div>
+<div class="week"><b>الأسبوع 3</b><h3>ويندوز بعمق (2)</h3><ul><li>الدرس 5: Task Manager وEvent Viewer</li><li>الدرس 6: الحسابات والصلاحيات والخدمات</li><li>الدرس 7: الاستعادة والنسخ الاحتياطي</li></ul></div>
+<div class="week"><b>الأسبوع 4</b><h3>هاردوير + لينكس</h3><ul><li>الدرس 8: لينكس أساسيات (اختياري)</li><li>الدرس 9: مكونات وترقية SSD/RAM</li><li>تمرين: تشخيص جهاز بطيء</li></ul></div>
+<div class="week"><b>الأسبوع 5</b><h3>شبكات (1)</h3><ul><li>الدرس 10: IP وSubnet وGateway</li><li>أوامر ipconfig وping بالتفصيل</li><li>تمرين يومي: اشرح IP لصاحبك بصوتك</li></ul></div>
+<div class="week"><b>الأسبوع 6</b><h3>شبكات (2)</h3><ul><li>الدرس 11: DNS وDHCP وWi-Fi وVPN</li><li>تمرين: افصل DNS واصلحه بنفسك</li></ul></div>
+<div class="week"><b>الأسبوع 7</b><h3>السيرفر والدومين</h3><ul><li>الدرس 12: تثبيت Server وترقية لـ Domain Controller</li><li>جهاز WinSrv-DC كامل</li></ul></div>
+<div class="week"><b>الأسبوع 8</b><h3>Active Directory عملي</h3><ul><li>الدرس 13: يوزרים، مجموعات، GPO</li><li>انضمّ الـWin11-Client للدومين</li></ul></div>
+<div class="week"><b>الأسبوع 9</b><h3>أوفيس وطابعات ودعم عن بُعد</h3><ul><li>الدرس 14: Microsoft 365 وOutlook</li><li>الدرس 15: الطابعات والدعم عن بُعد والتذاكر</li></ul></div>
+<div class="week"><b>الأسبوع 10</b><h3>أمن + ITIL</h3><ul><li>الدرس 16: أمن وتصيّد وفيروسات</li><li>الدرس 17: ITIL وتوثيق التذاكر</li></ul></div>
+<div class="week"><b>الأسبوع 11</b><h3>مشاريع ومحاكاة</h3><ul><li>حل المشاريع العملية تحت (1-4)</li><li>الدرس 18: مقابلات الأخطاء</li></ul></div>
+<div class="week"><b>الأسبوع 12</b><h3>التوظيف</h3><ul><li>سيرة صفحة واحدة + لينكدإن</li><li>مقابلات تدريبية بصوت عالٍ</li><li>ابدأ التقديم (قسم الوظيفة تحت)</li></ul></div>
+</div>
+</section>
+
+<!-- LESSONS -->
+<section id="lessons">
+<h2>📚 المنهج المفصّل — 18 درس</h2>
+<p class="lead">اضغط على أي درس ويتفتح كامل: الهدف → الخطوات بالترتيب → وين تلقاه في ويندوز → جرّب بنفسك (لاب) → أخطاء شائعة → تمرين. ما خلّصت تمرين الدرس لا تنتقل للبعده.</p>
+<div class="card" style="margin-bottom:18px"><label class="fl" for="lessonSearch">🔍 ابحث في الدروس (مثال: DNS ، طابعة ، Outlook ، ipconfig):</label><input type="text" id="lessonSearch" placeholder="اكتب كلمة للبحث…"><button class="btn alt" onclick="document.getElementById('lessonSearch').value='';document.getElementById('lessonSearch').dispatchEvent(new Event('input'))">إظهار كل الدروس</button> <span id="lessonSearchCount" style="color:var(--muted);margin-right:10px"></span></div>
+<div id="lessonsBox"></div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<h2>🏗️ مشاريع عملية — تثبت إنك جاهز</h2>
+<p class="lead">سوِّ هذولي 6 مشاريع وبالصور (سكّرين شوت) بتحطها في سيرتك/لينكدإن. كل مشروع فيه الوضع، وخطوات الحل المختصرة، ومعيار النجاح اللي لو حققته فأنت خلّصته فعلًا.</p>
+
+<details open><summary>المشروع 1 — جهاز موظف بطيء جدًا (Hard + Software)</summary>
+<p><b>الوضع:</b> جهاز Win11-Client ثقيل، يفتح البرامج بعد دقيقة.</p>
+<ol><li>افتح Task Manager (الدرس 5) وسجّل أعلى 3 مستهلكين لـCPU وRAM.</li><li>شغّل برامج بدء التشغيل: قائمة Startup واعطّل غير الضروري.</li><li>اعمل Windows Defender Full Scan.</li><li>افحص مساحة القرص: لو ممتلئ فوق 90% نظّف وفرّغ.</li></ol>
+<p><b>✅ معيار النجاح:</b> كتبت في ملف (أو صوّرت فيديو 60 ثانية) المشكلة + الخطوات + النتيجة قبل/بعد.</p></details>
+
+<details><summary>المشروع 2 — النت يشتغل بالـIP وما يشتغل بالاسم</summary>
+<p><b>الوضع:</b> الجهاز متصل بالراوتر لكن المواقع ما تفتح.</p>
+<ol><li><code>ipconfig</code> — هل عندك IP وبوابة؟ إذا IP بدايته 169.254 فالمشكلة DHCP (الدرس 11).</li><li><code>ping 8.8.8.8</code> ثم <code>ping google.com</code>. الأول نجح والثاني فشل = DNS.</li><li>غيّر DNS يدويًا إلى 8.8.8.8 من إعدادات الشبكة واختبر.</li><li>ارجّع الإعدادات الطبيعية واكتب التقرير.</li></ol>
+<p><b>✅ معيار النجاح:</b> عرفت تفرّق DNS عن DHCP عن Gateway وتشرح الفرق بصوتك مسجل.</p></details>
+
+<details><summary>المشروع 3 — Windows Server + دومين + 10 موظفين (أهم مشروع)</summary>
+<p><b>الوضع:</b> شركة 10 موظفين، تبي حساب لكل واحد وتديرهم من مكان واحد.</p>
+<ol><li>أنشئ WinSrv-DC (الدرس 12) وارقّه لـ Domain Controller باسم دومين <code>lab.local</code>.</li><li>أنشئ OU اسمها <code>شركة-لاب</code> وداخلها 5 مستخدمين ومجموعتين (محاسبة / إدارة).</li><li>اعمل GPO يمنع لوحة التحكم عن مجموعة المحاسبة (الدرس 13 خطوة بخطوة).</li><li>انضمّ Win11-Client للدومين وسجّل دخول بمستخدم جديد.</li></ol>
+<p><b>✅ معيار النجاح:</b> شاشات موثقة: الأدمن يضيف مستخدم، والمستخدم العادي ما يقدر يفتح لوحة التحكم.</p></details>
+
+<details><summary>المشروع 4 — طابعة شبكة ما تطبع عند قسم كامل</summary>
+<p><b>الوضع:</b> كل قسم المحاسبة ما يقدر يطبع.</p>
+<ol><li>تحقق: الطابعة شغالة فيها ورق وحبر؟ على الشبكة؟</li><li>من جهاز واحد <code>ping</code> عنوان الطابعة.</li><li>أعد تشغيل خدمة Print Spooler (الدرس 6).</li><li>احذف الطابعة من الأجهزة وأعد إضافتها بالتعريف الصحيح.</li><li>شارك الطابعة من السيرفر إذا لزم.</li></ol>
+<p><b>✅ معيار النجاح:</b> طباعة تجريبية ناجحة من جهازين + كتبت السبب الجذري في "التذكرة".</p></details>
+
+<details><summary>المشروع 5 — إيميل Outlook ما يزامن</summary>
+<p><b>الوضع:</b> مستخدم يقول "الإيميل واقف من أمس".</p>
+<ol><li>اسأل: مستخدم واحد ولا الكل؟ (نطاق المشكلة — الدرس 17).</li><li>افتح Outlook بأمان: <code>outlook.exe /safe</code> — نجح؟ مشكلة إضافة Add-in.</li><li>اعمل Profile جديد (الدرس 14 خطوة بخطوة) وجرّب.</li><li>تحقق ترخيص M365.</li></ol>
+<p><b>✅ معيار النجاح:</b> الإيميل يزامن + شرحت ليش الـProfile الجديد حل المشكلة.</p></details>
+
+<details><summary>المشروع 6 — محاكاة يوم كامل Level 1</summary>
+<p><b>الوضع:</b> سوّ 5 تذاكر وهمية وحلّها بيوم واحد: (1) كلمة مرور منسية (2) نت فاصل (3) طابعة (4) جهاز بطيء (5) برنامج ينهار.</p>
+<p>للحل: لكل تذكرة اكتب في ملف Word: العنوان، وصف المستخدم بكلماته، خطواتك بالترتيب، الحل، والوقت. هذا الملف هو حرفيًا شغلك اليومي في الوظيفة.</p>
+<p><b>✅ معيار النجاح:</b> الملف جاهز تربطه في سيرتك كـ"معرض أعمال".</p></details>
+</section>
+
+<!-- CHEAT -->
+<section id="cheat">
+<h2>⚡ مراجع سريعة — أوامر وأماكن</h2>
+<div style="overflow:auto;border-radius:14px">
+<table>
+<tr><th>الأمر / المكان</th><th>وش يسوي؟</th><th>متى تستخدمه؟</th></tr>
+<tr><td><code>ipconfig /all</code></td><td>يعرض IP وبوابة وDNS وبطاقة الشبكة</td><td>أول شي في أي مشكلة نت</td></tr>
+<tr><td><code>ping 8.8.8.8</code> ثم <code>ping google.com</code></td><td>يفصل بين مشكلة اتصال ومشكلة DNS</td><td>النت شغال بالـIP ولا بالاسم؟</td></tr>
+<tr><td><code>nslookup google.com</code></td><td>يسأل DNS مباشرة</td><td>تشخيص DNS أعمق</td></tr>
+<tr><td><code>ipconfig /flushdns</code></td><td>يمسح ذاكرة DNS</td><td>بعد تغيير DNS والمواقع ما تحدّثت</td></tr>
+<tr><td><code>sfc /scannow</code></td><td>يصلح ملفات ويندوز التالفة</td><td>أعطال عامة وإنهيار برامج</td></tr>
+<tr><td><code>DISM /Online /Cleanup-Image /RestoreHealth</code></td><td>يصلح صورة النظام نفسها</td><td>إذا SFC فشل</td></tr>
+<tr><td><code>chkdsk C: /f</code></td><td>يفحص القرص ويصلح أخطاءه</td><td>بطء قرص أو أخطاء ملفات</td></tr>
+<tr><td><span class="kbd">Win+R services.msc</span></td><td>قائمة الخدمات (تشغيل/إيقاف)</td><td>طابعة، تحديثات، VPN تعطلت</td></tr>
+<tr><td><span class="kbd">Win+R eventvwr</span></td><td>سجلات الأخطاء Event Viewer</td><td>شاشة زرقاء، خدمة تفشل، تسجيل دخول</td></tr>
+<tr><td><span class="kbd">Win+R devmgmt.msc</span></td><td>Device Manager والتعريفات</td><td>جهاز ما تعرّف أو صوته يطق</td></tr>
+<tr><td><span class="kbd">Win+R lusrmgr.msc</span></td><td>مستخدمون محليون (على جهاز عادي)</td><td>إنشاء حساب محلي بدون دومين</td></tr>
+<tr><td><code>tracert 8.8.8.8</code></td><td>مسار الحُزم للإنترنت</td><td>بطء أو انقطاع منتصف الطريق</td></tr>
+</table></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+<h2>📝 اختبار سريع — 10 أسئلة</h2>
+<p class="lead">جاوب وراح يبين لك الصح فورًا.</p>
+<div id="quizBox"></div>
+<div class="card" style="text-align:center">نتيجتك: <b id="score" style="color:var(--cyan);font-size:22px">0 / 10</b> <span id="verdict" style="color:var(--muted)"></span><br><button class="btn" style="margin-top:12px" onclick="location.reload()">↺ إعادة الاختبار</button></div>
+</section>
+
+<!-- JOB -->
+<section id="job">
+<h2>💼 من التعلم إلى الوظيفة</h2>
+<details open><summary>✓ تشيك-ليست قبل ما تقدّم على أي وظيفة</summary>
+<ul><li>مختبرك جاهز: Win11-Client + WinSrv-DC ودومين lab.local (المشروع 3)</li><li>6 مشاريع عملية موثقة بالصور/ملف Word</li><li>تحفظ الأوامر في جدول المراجع فوق وتشرح DNS vs DHCP vs Gateway</li><li>سيرة صفحة واحدة: مهارات + مشاريع + شهادة (Google IT Support أو CompTIA A+ — اختيارية وتقوّي ملفك)</li></ul></details>
+<details><summary>🎤 أسئلة مقابلات — قالها بلسانك</summary>
+<ul><li><b>"النت فاصل، ايش تسوي؟"</b> كيبل/Wi-Fi → ipconfig → ping البوابة → ping 8.8.8.8 → DNS. وأفرّق جهاز واحد vs الكل.</li>
+<li><b>"الفرق DNS وDHCP؟"</b> DHCP يوزع IP، DNS يترجم الاسم إلى IP.</li>
+<li><b>"مستخدم غاضب؟"</b> أسمعه للنهاية، أعيد صياغة المشكلة، أتفق على خطوة وموعد متابعة، أوثّق.</li>
+<li><b>"أصعب مشكلة؟"</b> احكِ المشروع اللي سويته فعليًا بمنهجية الخطوات الست (الدرس 17).</li></ul></details>
+<details><summary>📄 قالب سيرة مختصر</summary>
+<ul><li><b>المهارات:</b> Windows 10/11 Support • Hardware (SSD/RAM) • TCP/IP, DNS, DHCP • Active Directory & GPO • Microsoft 365/Outlook • Remote Support • Ticketing</li>
+<li><b>المشاريع:</b> 6 مشاريع من قسم المشاريع فوق مع لينكات أو صور</li>
+<li><b>الشهادات:</b> Google IT Support Certificate / CompTIA A+ (إذا أخذتها)</li></ul></details>
+<div class="note ok">جاهزين؟ إذا خلّصت المشاريع الـ6 والمنهج كامل بعلامات التمرين، فأنت فعليًا مرشح L1. ابدأ التقديم ولا تنتظر "الكمال".</div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+<h2>🎬 فيديوهات يوتيوب — شاهد وطبّق</h2>
+<p class="lead">فيديوهات حقيقية مختارة لكل موضوع (اضغط الصورة ويشتغل الفيديو هنا داخل الصفحة). داخل كل درس تحت أيضًا بتلقى فيديو خاص فيه. القاعدة: شاهد 10 دقايق ثم طبّق فورًا على مختبرك.</p>
+<div class="grid" id="videoGrid"></div>
+<div class="card" style="margin-top:18px">
+<h3>🔎 ابحث في يوتيوب بنفسك عن أي موضوع ناقص</h3>
+<p style="color:var(--muted)">اكتب الموضوع بالإنجليزي ( نتائج أفضل ) وبيفتح لك نتائج يوتيوب:</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+<input type="text" id="ytQuery" placeholder="مثال: windows 11 event viewer tutorial" style="flex:1;min-width:240px;margin:0">
+<button class="btn" onclick="openYT()">ابحث في يوتيوب ▶</button>
+</div>
+<p style="color:var(--muted);margin-top:10px;font-size:14px">قنوات موثوقة للمتابعة: Professor Messer (CompTIA)، NetworkChuck، PowerCert Animated Videos، Eli the Computer Guy — ابحث باسم أي قناة في يوتيوب.</p>
+</div>
+</section>
+
+<!-- EXTRA TRAINING -->
+<section id="extra">
+<h2>🎯 مركز التدريب الإضافي</h2>
+<p class="lead">أربع أدوات تثبّت تعلمك: قاموس مصطلحات، بطاقات مراجعة، محاكي سيناريوهات، ومحاكاة مقابلة. زائد مولّد السيرة الذاتية تحت.</p>
+
+<div class="card" id="extraTools" style="margin-bottom:18px">
+<h3>🖨️ طباعة / حفظ PDF</h3>
+<p style="color:var(--muted)">اطبع أو احفظ الموقع كـPDF للمراجعة بدون نت — أو اطبع السيرة اللي بتولّدها تحت.</p>
+<button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+</div>
+
+<details open><summary>📖 قاموس المصطلحات (عربي × English) — احفظها بالإنجليزي</summary>
+<label class="fl" for="glossSearch">ابحث في القاموس:</label>
+<input type="text" id="glossSearch" placeholder="مثال: gateway أو بوابة أو dns">
+<div style="overflow:auto"><table><tr><th>المصطلح English</th><th>بالعربي</th><th>المعنى باختصار</th></tr><tbody id="glossBody"></tbody></table></div>
+</details>
+
+<details open><summary>🃏 بطاقات المراجعة Flashcards — اضغط البطاقة لقلبها</summary>
+<div class="flash" id="flashCard" onclick="this.classList.toggle('flipped')">
+<div class="front"><div style="color:var(--cyan);font-weight:900" id="fcFront"></div><p style="color:var(--muted);font-size:13px;margin-top:10px">اضغط لعرض الإجابة</p></div>
+<div class="back"><div id="fcBack" style="color:var(--green);font-weight:700"></div></div>
+</div>
+<div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap">
+<button class="btn alt" onclick="fcMove(-1)">← السابق</button>
+<button class="btn alt" onclick="fcMove(1)">التالي →</button>
+<button class="btn" onclick="fcKnown()">✅ أعرفها</button>
+</div>
+<p style="text-align:center;color:var(--muted);margin-top:10px" id="fcInfo"></p>
+</details>
+
+<details open><summary>🕹️ محاكي السيناريوهات — أنت فني الـHelp Desk الحين</summary>
+<div id="scenBox"></div>
+<p style="text-align:center"><b style="color:var(--cyan)" id="scenScore"></b></p>
+</details>
+
+<details open><summary>🎤 محاكاة مقابلة — سؤال عشوائي وعداد 60 ثانية</summary>
+<div class="card" style="background:var(--card2)">
+<h3 id="ivQ" style="margin-bottom:10px"></h3>
+<p style="color:var(--orange);font-weight:900" id="ivTimer">⏱ 60 ثانية</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+<button class="btn" onclick="ivNext()">🎲 سؤال جديد</button>
+<button class="btn alt" onclick="ivStart()">▶ ابدأ العداد</button>
+<button class="btn alt" onclick="document.getElementById('ivAns').style.display=document.getElementById('ivAns').style.display==='none'?'block':'none'">👀 الإجابة النموذجية</button>
+</div>
+<p id="ivAns" style="display:none;margin-top:14px;color:var(--green)"></p>
+</div>
+</details>
+</section>
+
+<!-- CV BUILDER -->
+<section id="cvSec">
+<h2>📄 ولّد سيرتك الذاتية</h2>
+<p class="lead">عبّي الخانات وبتتولد سيرة صفحة واحدة من مشاريعك اللي خلّصتها في الموقع. انسخها أو اطبعها كـPDF.</p>
+<div class="card" id="cvForm">
+<label class="fl">الاسم الكامل</label><input type="text" id="cvName" placeholder="مثال: محمد أحمد">
+<label class="fl">المدينة</label><input type="text" id="cvCity" placeholder="مثال: الرياض">
+<label class="fl">البريد الإلكتروني</label><input type="email" id="cvEmail" placeholder="name@email.com">
+<label class="fl">رقم الجوال</label><input type="tel" id="cvPhone" placeholder="05xxxxxxxx">
+<label class="fl">المهارات (افصل بفاصلة)</label><input type="text" id="cvSkills" value="Windows 10/11 Support, Hardware Troubleshooting (SSD/RAM), TCP/IP-DNS-DHCP, Active Directory, Microsoft 365, Remote Support, Ticketing">
+<label class="fl">الشهادات</label><input type="text" id="cvCerts" placeholder="مثال: Google IT Support Certificate">
+<button class="btn" onclick="buildCV()">✨ توليد السيرة</button>
+<button class="btn alt" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+</div>
+<div class="card" id="cvOut" style="margin-top:18px;background:#fff;color:#111;display:none"></div>
+</section>
+</div>
+
+<footer style="border-top:1px solid var(--line);padding:30px 0;color:var(--muted);text-align:center">IT Help Desk — مدرّسك الكامل من الصفر إلى سوق العمل • طبّق كل خطوة بنفسك 🚀</footer>
+
+<script>
+/* ========== الدروس المفصلة ========== */
+const L=[
+{tag:"المستوى 1",dur:"45 دقيقة",t:"الدرس 1 — كيف يشتغل الكمبيوتر أصلاً؟ (أساس كل شي)",
+goal:"تفهم إن الكمبيوتر 4 طبقات، وكل مشكلة بتصير لك جاية من طبقة منهم — وبكذا تعرف وين تدور.",
+steps:["<b>الهاردوير (الحديد):</b> المعالج CPU (المخ)، الذاكرة RAM (المكتب المؤقت)، القرص SSD/HDD (المستودع الدائم)، اللوحة الأم (الشوارع اللي تربط الكل)، كرت الشاشة، ومزود الطاقة Power Supply.",
+"<b>البيوس/UEFI (أول ما تشغّل):</b> برنامج صغير داخل اللوحة الأم يفحص القطع ويقول للجهاز وين نظام التشغيل.",
+"<b>نظام التشغيل Windows/Linux:</b> البرنامج الكبير اللي يدير كل شي ويشغّل البرامج.",
+"<b>البرامج والتطبيقات:</b> كروم، أوفيس، فوتوشوب — تشتغل فوق نظام التشغيل.",
+"قاعدة الحل: مشكلة <b>بطء</b> غالبًا RAM/قرص. مشكلة <b>ما يشتغل أصلاً</b> غالبًا طاقة/بيوس. مشكلة <b>برنامج ينهار</b> غالبًا ملفات نظام/تعريف."],
+where:"<b>تشوف مكونات جهازك الحقيقي:</b> ابحث في قائمة ابدأ <code>dxdiag</code> (بيعرض المعالج والرام وكرت الشاشة) • <b>Task Manager → Performance</b> يعرض كل مكون لحظيًا.",
+try:"افتح Task Manager (زر يمين على شريط المهام) → تبويب Performance. صوّر شاشة فيها CPU وRAM عندك. افتح 3 تبويبات كروم ولاحظ RAM يزيد — هذا المكتب المؤقت يمتلي.",
+mistake:["أكبر غلطة للمبتدئ: يظن كل مشكلة = فورمات. الحقيقي: فورمات آخر حل بعد التشخيص."],
+hw:"اكتب في ملف: جهازك فيه أي معالج؟ كم رام؟ نوع القرص SSD ولا HDD؟ (من dxdiag)."},
+{tag:"المستوى 1",dur:"30 دقيقة",t:"الدرس 2 — الإقلاع Boot والبيوس UEFI",
+goal:"تعرف تسلسل تشغيل الجهاز من الضغط على الزر لحد ما يوصل سطح المكتب، عشان تشخّص '<b>ما يقلع</b>' صح.",
+steps:["<b>1.</b> تضغط زر الطاقة → مزود الطاقة يرسل كهرباء للوحة الأم.",
+"<b>2.</b> اللوحة الأم تشغّل البيوس/UEFI → يفحص المعالج والرام والأقراص (POST).",
+"<b>3.</b> البيوس يبحث عن قرص فيه نظام تشغيل (Boot Order) → يشغّله.",
+"<b>4.</b> نظام التشغيل يحمّل خدماته وتعريفاته → يطلب تسجيل الدخول → سطح المكتب."],
+where:"<b>تدخل البيوس:</b> أعد تشغيل الجهاز واضغط زر حسب الشركة (غالبًا <code>Del</code> أو <code>F2</code> أو <code>F12</code> — يظهر على الشاشة أول ثوانٍ). <b>داخل الجهاز الافتراضي:</b> VirtualBox → Settings → System → ترتيب الإقلاع Boot Order.",
+try:"داخل VM: أعد التشغيل واضغط <code>Del</code> بسرعة لتدخل BIOS الافتراضي. غيّر Boot Order وخلي الشبكة أولًا، ثم أعد التشغيل — بتشوف رسالة خطأ لأن ما فيه نظام على الشبكة. ارجع الترتيب الأصلي.",
+mistake:["لا تغيّر إعدادات بيوس ما تعرفها في جهاز حقيقي لشركة. جرّب أول شي على الافتراضي."],
+hw:"اكتب ترتيب إقلاع جهازك الافتراضي وتأكد القرص الصلب أولًا."},
+{tag:"المستوى 2 — ويندوز",dur:"90 دقيقة",t:"الدرس 3 — ثبّت ويندوز 11 بنفسك من الصفر (داخل VM)",
+goal:"على نهاية الدرس عندك ويندوز 11 شغال كامل داخل VirtualBox، وتعرف تثبّته لأي جهاز في الشغل.",
+steps:["<b>1.</b> VirtualBox → الجهاز Win11-Client (أعد خطوات قسم 'جهّز مختبرك' فوق إذا ما سويته) → واربط ملف ISO ويندوز في Settings → Storage.",
+"<b>2.</b> شغّل الجهاز. بتظهر شاشة زرقاء <code>Press any key to boot from CD</code> — اضغط أي زر بسرعة.",
+"<b>3.</b> اختر اللغة والوقت → <b>Install now</b>. إذا طلب مفتاح تفعيل اختر <b>I don't have a product key</b> واختر نسخة <b>Windows 11 Pro</b> (للتعلم، التفعيل الكامل ما تحتاجه).",
+"<b>4.</b> وافق على الشروط → <b>Custom: Install Windows only</b> (مو Upgrade).",
+"<b>5.</b> القرص الوهمي بيظهر كـ Unallocated space — اضغط <b>Next</b> وخليه يقسّمه بنفسه.",
+"<b>6.</b> بيبدأ التثبيت ويعيد تشغيل نفسه أكثر من مرة — <b>لا تضغط أي زر</b> في إعادة التشغيل هذي المرة.",
+"<b>7.</b> بيطلب المنطقة واللغة والشبكة. اتصل بالنت الافتراضي (هو مربوط بنت جهازك تلقائيًا بوضع NAT).",
+"<b>8.</b> أنشئ الحساب: الاسم <code>LabUser</code> وكلمة مرور بسيطة للتعلم <code>Lab12345</code> (احفظها، بنحتاجها بدروس الدومين).",
+"<b>9.</b> انتظر اكتمال الإعداد حتى سطح المكتب. بعدين من قائمة VirtualBox: <b>Devices → Insert Guest Additions</b> وثبّته (درس المختبر خطوة 3).",
+"<b>10.</b> اعمل Snapshot واسمه <code>01-نظيف-بعد-التثبيت</code>."],
+where:"<b>كل الإعدادات بعد التثبيت:</b> Settings (شريط المهام → ترس) • إنشاء مستخدمين لاحقًا من الدرس 6 من المسار: <code>Settings → Accounts → Other users</code>.",
+try:"كرّر التثبيت مرة ثانية في VM جديدة فارغة بنفسك بدون ما ترجع للخطوات — هذي هي مهارة التوظيف.",
+mistake:["ضغطت زر في إعادة التشغيل الأولى ورجع التثبيت من البداية — الحل أعد التثبيت واتركه، يبغالك صبر 10-20 دقيقة."],
+hw:"خلّص تثبيت نظيف + Guest Additions + Snapshot."},
+{tag:"المستوى 2 — ويندوز",dur:"60 دقيقة",t:"الدرس 4 — التعريفات Drivers والتحديثات",
+goal:"تعرف ليه الصوت/الشبكة/كرت الشاشة يخرب بعد الفورمات، وكيف تصلحه بالطريقة الصح.",
+steps:["<b>ما هو التعريف؟</b> ملف صغير يعرّف ويندوز على قطعة الهاردوير ('يا ويندوز، أنا كرت الشبكة الفلاني وكيف تشغلني'). بدون تعريف القطعة ما تشتغل.",
+"<b>تشخيص أول ما بعد الفورمات:</b> زر يمين على ابدأ (قائمة) → <b>Device Manager</b>. أي جهاز عليه علامة ⚠️ صفراء = تعريفه ناقص أو خربان.",
+"<b>إصلاح التعريف بالترتيب:</b> (1) زر يمين على الجهاز → <b>Update driver</b> → Search automatically (ويندوز بينزل من النت) (2) ما نفع؟ نزّل التعريف من موقع الشركة المصنعة لجهازك (HP/Dell/Lenovo/Intel/Realtek — اكتب موديل الجهاز في قوقل) (3) ثبّته وأعد التشغيل.",
+"<b>التحديثات:</b> Settings → Windows Update → Check for updates. حدّث كل شي أول ما تثبّت ويندوز.",
+"<b>عكس التعريف:</b> إذا التحديث خرب جهاز شغال، ارجع: Device Manager → زر يمين → Properties → تبويب Driver → <b>Roll Back Driver</b>."],
+where:"<b>Device Manager:</b> زر يمين على زر ابدأ → Device Manager. <b>التحديثات:</b> ترس الإعدادات → Windows Update.",
+try:"داخل VM: عطّل كرت الشبكة من Device Manager (Disable) → النت يفصل. ثم فعّله Enable → يرجع. هذا يعلّمك إن التعريف/الجهاز نفسه سليم من الكيبل.",
+mistake:["برامج 'التعريفات السحرية' المجانية غالبًا تنزّل برامج إعلانية ضارة. الطريقة الصح: ويندوز أو موقع الشركة بس."],
+hw:"في VM، أعد تعريف كرت الشبكة بنفسك (Disable → Update → Enable) ووثّق بالصور."},
+{tag:"المستوى 2 — ويندوز",dur:"60 دقيقة",t:"الدرس 5 — Task Manager وEvent Viewer (أدوات التحقيق)",
+goal:"تصير تعرف تقرأ: مين ياكل موارد الجهاز؟ وويندوز مسجل أيش من أخطاء ومتى؟",
+steps:["<b>Task Manager — الأساسيات:</b> <code>Ctrl+Shift+Esc</code>. تبويب Processes يعرض كل برنامج واستهلاكه CPU وMemory وDisk. الأعلى بالأعلى هو المشتبه. زر يمين على عنوان العمود وفعّل <b>GPU</b> لو تبي تشوف كرت الشاشة.",
+"<b>إنهاء برنامج معلّق:</b> اختره → <b>End task</b>. (هذي طريقة شركة-MS الرسمية لإغلاق برنامج علّق).",
+"<b>Startup:</b> تبويب Startup apps — برامج تشتغل مع الجهاز من نفسه. عطّل اللي ما يحتاجه كل مرة (مثل Spotify وTeams إذا ما تستخدمها أول ما تفتح).",
+"<b>Event Viewer — سجل الأخطاء:</b> <code>Win+R</code> اكتب <code>eventvwr</code>. تحت Windows Logs → System وApplication. الأحمر = Error والأصفر = Warning. أهم شي <b>Source</b> (مين اشتكى) و<b>Event ID</b> (رقم الخطأ — انسخه وابحث فيه قوقل، بيطلع لك الحل).",
+"<b>التطبيق العملي لشاشة زرقاء:</b> بعد إعادة التشغيل مباشرة افتح Event Viewer → System → دور على أخطاء حرجة Critical بنفس وقت العطل."],
+where:"<b>Task Manager:</b> <code>Ctrl+Shift+Esc</code> • <b>Event Viewer:</b> ابدأ → اكتب 'Event Viewer'.",
+try:"شغّل 5 تبويبات يوتيوب في كروم داخل VM، افتح Task Manager وصوّر أيش صار في CPU/RAM. بعدها أغلق متصفح وافتح Event Viewer وسجّل وين تلقى أخطاء آخر ساعة.",
+mistake:["إنهاء <b>كل</b> شي بدون ما تعرف وشو — بعض عمليات ويندوز لو قتلتها بيعلّق الجهاز. أنهِ بس البرنامج اللي أنت شغّلته بنفسك."],
+hw:"اكتب تقرير: أعلى عملية CPU الآن، وآخر 3 أخطاء من Event Viewer مع شرحك كل واحد."},
+{tag:"المستوى 2 — ويندوز",dur:"60 دقيقة",t:"الدرس 6 — الحسابات والصلاحيات والخدمات",
+goal:"تفهم فرق الأدمن عن المستخدم العادي، وتعرف تشغّل/توقف خدمة (مثل الطباعة) وتضبطها.",
+steps:["<b>حساب عادي Standard مقابل Administrator:</b> العادي ما يقدر يثبّت برامج ولا يغيّر إعدادات نظام. الأدمن يقدر على كل شي — لهذا في الشركات اليومي بأقل صلاحية، والأدمن عند الحاجة فقط.",
+"<b>إنشاء حساب (محلي):</b> Settings → Accounts → Other users → Add user → <b>I don't have this person's sign-in information</b> → <b>Add a user without a Microsoft account</b> → اكتب الاسم وكلمة المرور.",
+"<b>تغيير صلاحيته لأدمن:</b> من نفس الشاشة تحت اسمه → Change account type → Administrator.",
+"<b>الخدمات Services:</b> <code>Win+R</code> → <code>services.msc</code>. كل خدمة لها Status (Running) وStartup type. زر يمين → Restart لإعادة تشغيلها بدون إعادة تشغيل الجهاز.",
+"<b>أشهر خدمة بتحتاجها:</b> Print Spooler (الطباعة) وWLAN AutoConfig (Wi-Fi) وWindows Update."],
+where:"<b>الحسابات:</b> Settings → Accounts. <b>الخدمات:</b> <code>services.msc</code>. <b>مستخدمون محليون متقدم:</b> <code>lusrmgr.msc</code> (في Pro).",
+try:"أنشئ مستخدم <code>testuser</code> عادي في VM، سجّل دخول فيه، حاول تثبّت برنامج — بيطلب كلمة مرور الأدمن. ارجع لحساب الأدمن وارفعه Administrator، وجرّب مرة ثانية.",
+mistake:["إعطاء كل الموظفين أدمن — خطأ أمني شائع. وكلمة مرور أدمن مشتركة للجميع = كأن ما فيه حماية."],
+hw:"وثّق: أنشأت حساب عادي، قيّدته، رفعت صلاحيته، باستخدام <code>lusrmgr.msc</code> أو الإعدادات — اختر واحد واشرحه."},
+{tag:"المستوى 2 — ويندوز",dur:"60 دقيقة",t:"الدرس 7 — الاستعادة Recovery والنسخ الاحتياطي",
+goal:"تعرف ترجّع الجهاز لنقطة قبل التخريب، ومتى 'إعادة الضبط' هي الحل الأخير ومتى هي الغلطة.",
+steps:["<b>نقطة الاستعادة Restore Point:</b> نقطة حفظ تلقائية/يدوية لحالة الجهاز. البحث: ابدأ → اكتب <b>Create a restore point</b> → تبويب System Protection → <b>Create</b> وسمّها بتاريخ اليوم. سوِّها دائمًا قبل أي تغيير كبير (تحديث تعريف، تثبيت برنامج مشبوه).",
+"<b>الاسترجاع:</b> نفس الشاشة → <b>System Restore</b> → اختر النقطة → Next. الجهاز بيرجع كأنه ذيك اللحظة، وملفاتك الشخصية ما تنمسح، بس البرامج المثبتة بعد النقطة تختفي.",
+"<b>إذا ما فتح ويندوز أصلًا:</b> شغّل الجهاز من USB/ISO التثبيت → <b>Repair your computer</b> (تحت يسار شاشة التثبيت) → Troubleshoot → Advanced options → اختر System Restore / Startup Repair.",
+"<b>إعادة الضبط Reset:</b> Settings → System → Recovery → Reset PC. خيار <b>Keep my files</b> يبقي ملفاتك ويمسح البرامج والإعدادات. خيار Remove everything يمسح كل شي (استخدمه قبل بيع/تسليم جهاز).",
+"<b>النسخ الاحتياطي الحقيقي:</b> نسخ ملفاتك على قرص خارجي أو OneDrive — النقطة والريست مو بديل عنه."],
+where:"<b>Create a restore point</b> من بحث قائمة ابدأ • <b>Reset:</b> Settings → System → Recovery.",
+try:"اعمل نقطة استعادة الآن وسمّها <code>قبل-تجربة-اليوم</code>. غيّر الخلفية وثبّت برنامج صغير. اعمل System Restore للنقطة. تأكد رجعت الخلفية واختفى البرنامج. هذا تمرينك.",
+mistake:["نسيان إن Restore Point ما ترجّع الملفات المحذوفة أو المشفّرة بفيروس فدية — للملفات تحتاج Backup."],
+hw:"اعمل نقطة + تخريب صغير + استرجاع. صوّر قبل/بعد."},
+{tag:"المستوى 3",dur:"60 دقيقة (اختياري لكن مطلوب)",t:"الدرس 8 — لينكس Ubuntu للمبتدئ باختصار عملي",
+goal:"تعرف إن مو كل شي ويندوز، وتقدر تثبّت Ubuntu وتدور فيه وتستخدم الطرفية الأساسية.",
+steps:["<b>التثبيت:</b> نزّل Ubuntu ISO من موقع ubuntu الرسمي، أنشئ VM ثالث (مواصفاته في جدول المختبر فوق) وثبّته بنفس طريقة ويندوز (اختار Erase disk للقرص الافتراضي فقط).",
+"<b>أول تشغيل:</b> بيطلب تحديثات — وافق. افتح <b>Terminal</b> (زر يمين سطح مكتب → Open Terminal، أو <code>Ctrl+Alt+T</code>).",
+"<b>الأوامر الأولى (اكتبها حرفًا بجرّب):</b> <code>whoami</code> (مين أنا) • <code>pwd</code> (أنا وين) • <code>ls</code> (أيش الملفات) • <code>sudo apt update</code> (حدّث قائمة البرامج — بيطلب كلمة مرورك) • <code>df -h</code> (مساحة القرص).",
+"<b>الفرق الجوهري:</b> لينكس ما فيه درايفرز من مواقع شركات غالبًا — النظام يجيب أغلب التعريفات، وكل شي يثبّت بأمر <code>sudo apt install اسم-البرنامج</code> من مستودعات رسمية."],
+where:"<b>الطرفية:</b> <code>Ctrl+Alt+T</code>. <b>مركز البرامج:</b> أيقونة الحقيبة الصفراء في Dock.",
+try:"في Ubuntu-Lab: افتح الطرفية وسوِّ الأوامر الخمسة وصوّر الناتج. ثبّت برنامج <code>htop</code> بأمر <code>sudo apt install htop -y</code> وشغّله — هو Task Manager لينكس.",
+mistake:["استخدام <code>sudo</code> لكل صغيرة — sudo يعني صلاحية أدمن كاملة، الخطأ فيها يخرب النظام."],
+hw:"اكتب ناتج الأوامر في ملف وشغّل htop وصوّره."},
+{tag:"المستوى 3 — هاردوير",dur:"45 دقيقة",t:"الدرس 9 — الهاردوير: الترقية والتشخيص",
+goal:"تعرف متى الجهاز يحتاج SSD أو RAM إضافي، وتشخّص 'ما يشتغل' على جهاز حقيقي/افتراضي بدون تخبيص.",
+steps:["<b>التشخيص قبل الشراء:</b> Task Manager → Performance. لو RAM وصل 90%+ = تحتاج RAM أكثر (المكتب امتلأ). لو القرص دايم 100% والجهاز HDD قديم = بدّل SSD.",
+"<b>أنواع الرام:</b> DDR3 أقدم، DDR4 شائع حاليًا، DDR5 أحدث. <b>ما تتركب DDR4 على فتحة DDR3</b> — تأكد من مواصفات جهازك في dxdiag أو الشركة قبل الشراء.",
+"<b>SSD:</b> نوعان رئيسيان: SATA (وصلة قديمة، سرعة ~500MB/s) وNVMe M.2 (وصلة حديثة أسرع بكثير). تأكد جهازك فيه أي فتحة.",
+"<b>خطوات ترقية لابتوب/PC (باختصار آمن):</b> (1) اطفي الجهاز وافصل الشاحن والبطارية إذا تنفك (2) فرّغ كهرباء جسمك بلمس معدن (3) فكّ الغطاء السفلي بمساميره الصغيرة (صوّر قبل الفك عشان تفتكر الترتيب) (4) بدّل/أضف القطعة (5) سكّر وجرّب التشغيل.",
+"<b>تشخيص 'ما فيه صورة':</b> جرّب الشاشة على جهاز ثاني، جرّب كيبل ثاني، جرّب RAM ثاني، جرّب بدون كرت شاشة خارجي. تضييق الاستبدال أرخص من تغيير كل القطع."],
+where:"<b>مواصفات جهازك:</b> <code>dxdiag</code> ونافذة <b>About</b> (زر يمين على This PC → Properties).",
+try:"على جهازك الحقيقي (بدون فك أي شي): من Task Manager راقب RAM والقرص 5 دقايق أثناء تصفح ثقيل (كروم × فيديو × أوفيس). اكتب حكمك: يحتاج رام ولا SSD ولا تنظيف برامج بدء؟ — هذا هو تشخيص L1 الحقيقي.",
+mistake:["لمس أرجل الرام الذهبية بصباعك أو تركيب رام بالقوة. التركيب الصحيح: شقّ على الشقّ + ضغطة خفيفة لين تسمع كلّيك."],
+hw:"اكتب تشخيص جهازك: نوع القرص، حجم الرام، ونتيجتك (يحتاج ايش وليش)."},
+{tag:"المستوى 4 — شبكات",dur:"90 دقيقة",t:"الدرس 10 — IP وSubnet وGateway من الصفر",
+goal:"تفهم عنوان IP كأنه عنوان بيت على الشارع، وتقرأ ipconfig صح — هذي 50% من مشاكل النت اليومية.",
+steps:["<b>ما هو IP؟</b> رقم يميّز جهازك على الشبكة، مثله مثل عنوان بيتك. جهازك الحقيقي حاليًا غالبًا <code>192.168.1.50</code> أو مشابه.",
+"<b>الشبكة الخاصة:</b> عناوين تبدأ <code>192.168.</code> أو <code>10.</code> أو <code>172.16-31.</code> — هذي عناوين داخل شبكتك المحلية فقط، وكلها تطلع للنت من خلف الراوتر بعنوان عام واحد (NAT).",
+"<b>قناع الشبكة Subnet Mask</b> غالبًا <code>255.255.255.0</code> — يقول للجهاز: أي أرقام من الـIP هي 'عنوان الشارع' (الشبكة) وأيها 'رقم البيت' (الجهاز).",
+"<b>البوابة Gateway:</b> عنوان الراوتر (<code>192.168.1.1</code> غالبًا). كل رسالة لخارج شبكتك تمر من البوابة. بدون بوابة صح = جهازك ما يطلع للنت أبدًا.",
+"<b>قراءة ipconfig (التمرين الذهبي):</b> اكتب في CMD الأمر <code>ipconfig /all</code> وابحث عن: IPv4 Address (جهازك) • Subnet Mask • Default Gateway (الراوتر) • DNS Servers (مترجم الأسماء — الدرس الجاي)."],
+where:"<b>CMD:</b> ابدأ → اكتب <code>cmd</code> → Enter. أو زر يمين ابدأ → Terminal. <b>إعدادات IP يدويًا:</b> Settings → Network & internet → Ethernet/Wi-Fi → IP assignment → Manual.",
+try:"داخل VM و على جهازك الحقيقي: شغّل <code>ipconfig</code> وحدّد الأربع قيم فوق بملف. بعدين <code>ping</code> البوابة (<code>ping 192.168.1.1</code> استبدل بقيمتك) — الردود معناها شبكتك المحلية سليمة.",
+mistake:["رؤية IP يبدأ <code>169.254.</code> = الجهاز ما أخذ عنوان من DHCP (ساير عنوان مؤقت). الحل في الدرس الجاي، مو في تغيير DNS."],
+hw:"استخرج الأربع قيم من جهازين (الحقيقي + الافتراضي) واكتبهما في جدول واشرح الفرق بينهما."},
+{tag:"المستوى 4 — شبكات",dur:"75 دقيقة",t:"الدرس 11 — DNS وDHCP وWi-Fi وVPN",
+goal:"أتقن اختبار النت الشهير بثلاث طبقات، وتفرّق الثلاث مشاكل بثوانٍ: DHCP / اتصال / DNS.",
+steps:["<b>DHCP:</b> خدمة (غالبًا على الراوتر) توزّع IP والبوابة وDNS على الأجهزة تلقائيًا أول ما تتصل. لو خربت، الأجهزة تاخذ <code>169.254.x.x</code> أو 'Limited/No internet'.",
+"<b>DNS:</b> مترجم الأسماء. جهازك يرسل سؤال: 'ايش IP موقع google.com؟' — الخادم يرد برقم، والمتصفح يفتحه. بدون DNS صح، النت موجود بس الأسماء غبية.",
+"<b>اختبار الثلاث طبقات (احفظه كإجراء دولة):</b> (1) <code>ping</code> البوابة ← فشل = مشكلة محلية/كيبل/Wi-Fi (2) <code>ping 8.8.8.8</code> ← فشل = البوابة/الراوتر/المزود (3) <code>ping google.com</code> ← فشل مع نجاح الثاني = DNS.",
+"<b>إصلاح DNS:</b> غيّره يدويًا للاختبار: Settings → Network → Wi-Fi/Ethernet → DNS assignment → Manual → <code>8.8.8.8</code> و<code>1.1.1.1</code> → احفظ → <code>ipconfig /flushdns</code> في CMD → اختبر. نجح؟ المشكلة DNS شركتك/مزودك، بلّغها بتذكرة.",
+"<b>Wi-Fi:</b> المشاكل الشائعة: نسي كلمة مرور، مسافة/جدران، قناة مزدحمة، وإعداد 5GHz على جهاز ما يدعم إلا 2.4. جرّب النسيان وإعادة الاتصال دائمًا أول حل.",
+"<b>VPN:</b> نفق مشفّر بين جهاز الموظف (من البيت) وشبكة الشركة. مشاكله غالبًا: حساب/كلمة مرور، بوابة VPN، أو نت البيت نفسه ضعيف."],
+where:"<b>DNS يدويًا:</b> Settings → Network & internet → (Ethernet أو Wi-Fi) → IP/DNS assignment. <b>حالة Wi-Fi:</b> أيقونة النت تحت على اليمين.",
+try:"اختبار كامل على جهازك الحقيقي: <code>ipconfig</code> ثم ping البوابة ثم 8.8.8.8 ثم google.com. سجّل النتائج الأربعة. بعدين غيّر DNS إلى 8.8.8.8 وارجع — لازم تتعلم ترجّعه Automatic.",
+mistake:["تغيير DNS عشوائيًا بدون اختبار الثلاث طبقات — بتصير تخفي مشكلة راوتر وتظنها انحلت. الاختبار أولًا، الحل بعده."],
+hw:"اكتب جدول اختبارك من 4 أسطر + تفسيرك كل سطر."},
+{tag:"المستوى 5 — سيرفرات",dur:"3 جلسات × 60 دقيقة",t:"الدرس 12 — Windows Server والدومين: تثبيت وترقية لـ DC",
+goal:"يبني سيرفر WinSrv-DC كامل ويحوّله لـ Domain Controller اسمه lab.local — هذا قلب المنهج ومشروع التوظيف الأول.",
+steps:["<b>1. أنشئ VM ثاني</b> بنفس طريقة الدرس 3 لكن بنظام Server 2022 ISO، مواصفاته في جدول المختبر. عند التثبيت اختر <b>Desktop Experience</b> (واجهة رسومية، أسهل للتعلم).",
+"<b>2. اضبط الشبكة الافتراضية:</b> في VirtualBox → Settings → Network للجهازين (السيرفر والكلاينت) خلها <b>Internal Network</b> بنفس اسم الشبكة الداخلية (مثال <code>LabNet</code>) — كذا يتصلون ببعض كشبكة معزولة آمنة للتعلم، ولا يخربون شبكة بيتك. ملحوظة: عشان ينزّل تحديثات من النت مؤقتًا غيّرها لـ NAT وقت التحديث وارجعها.",
+"<b>3. اضبط IP ثابت للسيرفر:</b> داخل Server: Settings → Network → Ethernet → IP assignment Manual → IP انت تختاره ضمن شبكة Internal (مثال <code>192.168.50.10</code>) وبوابة وDNS. (جهازك الحقيقي ما يتأثر، هذي شبكة افتراضية داخلية).",
+"<b>4. رقّي السيرفر لدومين:</b> افتح <b>Server Manager</b> (بيفتح لحاله بعد التثبيت) → <b>Manage → Add Roles and Features</b> → Next → Next → فعّل <b>Active Directory Domain Services</b> → Install (بيطلب إعادة تشغيل أحيانًا).",
+"<b>5. التهيئة بعد التثبيت:</b> من Server Manager بتظهر أيقونة حمراء فوق → <b>Promote this server to a domain controller</b> → <b>Add a new forest</b> → اسم الجذر (Root domain name): <code>lab.local</code> → Next → حط كلمة مرور وضع الاستعادة DSRM قوية واحفظها → تثبيت Install وبيعيد تشغيل السيرفر.",
+"<b>6. تحقق:</b> بعد إعادة التشغيل سجّل دخول كـ <code>lab\\administrator</code> (أو LAB\Administrator). افتح <b>Active Directory Users and Computers</b> من قائمة ابدأ — وجوده يعني نجحت الترقية."],
+where:"<b>كل شي في السيرفر:</b> Server Manager هو مركز التحكم — تبويب Tools فيه كل أدوات الإدارة (AD Users, DNS, Group Policy...).",
+try:"لا تنتقل للدرس 13 إلا إذا: السيرفر ويندوز Server، IP ثابت، الدومين lab.local شغال، وتقدر تفتح أداة AD Users.",
+mistake:["نسيان كلمة مرور DSRM وحساب الأدمن — بيقفل عليك السيرفر. اكتبها في مكان آمن من اليوم الأول."],
+hw:"لقطة شاشة (أو وصف مكتوب): فتحت AD Users وشفت شجرة الدومين lab.local."},
+{tag:"المستوى 5 — سيرفرات",dur:"90 دقيقة",t:"الدرس 13 — Active Directory: مستخدمون ومجموعات وGPO + انضمام الكلاينت",
+goal:"من السيرفر تدير حسابات الموظفين، وتدفع سياسات عليهم، وتربط Win11-Client للدومين وتسجّل دخول فيه.",
+steps:["<b>1. أنشئ OU تنظيمية:</b> Server Manager → Tools → <b>Active Directory Users and Computers</b> → زر يمين على lab.local → New → Organizational Unit → اسمها <code>LabStaff</code>.",
+"<b>2. أنشئ مستخدم:</b> زر يمين على OU → New → User → الاسم الأول <code>Ahmed</code> والأخير <code>Ali</code> واسم الدخول <code>aali</code> → كلمة مرور مثل <code>Lab@12345</code> وحدّد <b>User must change password at next logon</b> (إجبار التغيير بأول دخول — إجراء مهني).",
+"<b>3. أنشئ مجموعة:</b> New → Group → اسمها <code>HR-Lab</code> نوع Security. زر يمين عليها → Properties → تبويب Members → Add → اكتب aali → OK (ضفت أحمد للمجموعة).",
+"<b>4. سياسة GPO أولى:</b> Server Manager → Tools → <b>Group Policy Management</b> → زر يمين على OU LabStaff → Create a GPO → اسمها <code>Block-ControlPanel</code> → Edit → تصفح: <b>User Configuration → Administrative Templates → Control Panel</b> → فعّل <b>Prohibit access to Control Panel and PC settings</b> = Enabled → OK.",
+"<b>5. انضمّ الكلاينت للدومين:</b> داخل Win11-Client: Settings → System → About → <b>Rename this PC</b> (أو Domain) → اختر <b>Domain</b> → اكتب <code>lab.local</code> → بيطلب حساب أدمن الدومين (<code>lab\\administrator</code> وكلمته) → نجاح؟ أعد التشغيل.",
+"<b>6. جرّب السياسة:</b> بعد إعادة التشغيل، شاشة الدخول صارت تطلب اسم الدومين: سجّل كـ <code>lab\\aali</code> + كلمة المرور (بيجبرك تغيّرها). افتح لوحة التحكم — بتكون مقفلة بسبب GPO! ارجع للسيرفر ونفّذ في CMD الافتراضي: <code>gpupdate /force</code> لو تأخرت السياسة."],
+where:"<b>AD:</b> أدوات Server Manager → Tools. <b>انضمام الدومين:</b> كلاينت → Settings → System → About → Rename this PC. <b>تأكيد الانضمام:</b> من السيرفر أداة AD Users بتلقى جهاز الكلاينت في Computers.",
+try:"اعمل مستخدمين ومجموعة وGPO ببساطة (مثلًا منع لوحة التحكم) وجرّبها من حساب المستخدم العادي في الكلاينت. هذا هو المشروع 3.",
+mistake:["الدومين ما يتصل: 99% السبب DNS الكلاينت ما يشير لسيرفرك. اضبط DNS الكلاينت على IP السيرفر الثابت في الدرس 12 خطوة 3 (وفي الكلاينت أيضًا) وتأكد الاثنين على نفس Internal Network."],
+hw:"وثّق 4 لقطات: إنشاء مستخدم + مجموعة + GPO + دخول الكلاينت بلوحة تحكم مقفلة."},
+{tag:"المستوى 6 — أوفيس",dur:"60 دقيقة",t:"الدرس 14 — Microsoft 365 وOutlook",
+goal:"تعرف تحل 90% من مشاكل الإيميل والأوفيس الشائعة: كلمة مرور، Profile تالف، ترخيص منتهي.",
+steps:["<b>المفهوم:</b> إيميل الشركة مو على جهاز الموظف، هو على سحابة Exchange Online ضمن Microsoft 365. Outlook على الجهاز مجرد واجهة. لو مشكلة عند مستخدم واحد = غالبًا جهازه. لو عند الكل = غالبًا الخدمة/الشبكة.",
+"<b>Outlook ما يفتح أو معلّق:</b> جرّب تشغيله بوضع آمن: من RUN اكتب <code>outlook.exe /safe</code>. فتح؟ المشكلة إضافة Add-in — عطّلها من File → Options → Add-ins.",
+"<b>إيميل ما يزامن (Profile تالف):</b> الحل الذهبي: إنشاء ملف تعريف جديد. من بحث ويندوز اكتب <b>Mail</b> → Show Profiles → <b>Add</b> → اكتب إيميل المستخدم وكلمة مروره → Finish → اجعل الجديد الافتراضي من القائمة المنسدلة. هذا يبني ملف OST جديد نظيف.",
+"<b>نسيان كلمة مرور الإيميل:</b> من مركز إدارة Microsoft 365 (للمسؤول) إعادة تعيين + تحديد 'المستخدم يغيّرها عند الدخول'. توثّق الهوية قبل التعيين (سؤال التحقق/اتصال لمديره) — ما تعيّن بدون تحقق أبدًا.",
+"<b>ترخيص منتهي:</b> برامج Office تصير قراءة فقط (Read-only) — هذا مو عطل، هذا ترخيص. الحل تجديد الترخيص من مركز الإدارة."],
+where:"<b>Mail Profiles:</b> بحث ويندوز 'Mail' • <b>إدارة M365:</b> موقع admin.microsoft.com (للمسؤول فقط).",
+try:"على VM فيه Outlook (ثبّت Office تجريبي أو استخدم نسخة ويب outlook.com للتجربة في فهم المفاهيم): اعمل Profile ثاني وبدّل بينهما ولاحظ الفرق. وجرّب <code>outlook.exe /safe</code>.",
+mistake:["مسح ملف OST يدويًا عشوائيًا (بيفقد إيميلات محلية ما انزامنت). دائمًا Profile جديد أولًا، والمسح بعده لو احتجت."],
+hw:"اكتب خطواتك لثلاث مشاكل: Outlook معلّق، إيميل ما يزامن، نسيان كلمة مرور — بترتيب الحل البسيط للأعقد."},
+{tag:"المستوى 6 — دعم",dur:"75 دقيقة",t:"الدرس 15 — الطابعات، الدعم عن بُعد، وأنظمة التذاكر",
+goal:"ثلاث مهارات يومية بيدك: توصّل طابعة شبكة، تدخل على جهاز مستخدم عن بُعد بأمان، وتوثّق تذكرة احترافية.",
+steps:["<b>طابعة شبكة — الإضافة الأساسية:</b> Settings → Bluetooth & devices → Printers & scanners → Add device. ما ظهرت؟ اختر <b>The printer that I want isn't listed</b> → <b>Add a printer using a TCP/IP address</b> → اكتب IP الطابعة (من شاشة الطابعة أو راوترها) → ويندوز بينزّل التعريف. جرّب صفحة اختبار Print a test page.",
+"<b>طابعة ما تطبع:</b> (1) ورق/حبر/كهرباء وشبكة الطابعة (2) طابور عالق؟ Printers → افتح الطابعة وامسح المستندات العالقة (3) خدمة <b>Print Spooler</b> أعد تشغيلها من <code>services.msc</code> (الدرس 6) (4) احذف الطابعة وأعد إضافتها.",
+"<b>دعم عن بُعد:</b> AnyDesk أو TeamViewer. القاعدة: <b>المستخدم يعطي إذن صريح أولًا</b> (يقرأ لك الرقم ويوافق على شاشة الاتصال). لا تدخل أبدًا على جهاز أحد بدون علمه. شاشة الاتصال بتوريك مين متصل ومتى — هذا حق الموظف.",
+"<b>RDP داخل الشبكة:</b> على جهاز الموظف: Settings → System → Remote Desktop → فعّل. اتصل به من جهازك بـ <code>mstsc</code> (RUN → mstsc). لا تفتح RDP على النت مباشرة أبدًا بدون VPN.",
+"<b>التذكرة:</b> كل طلب له تذكرة في نظام (ServiceNow/Jira/Zendesk — المفهوم واحد): عنوان واضح ('Outlook لا يعمل لموظف X منذ 9 صباحًا') مو ('الكمبيوتر خربان')، وصف، أولوية، خطوات مجرّبة، الحل، والإغلاق بعد تأكيد المستخدم."],
+where:"<b>الطابعات:</b> Settings → Bluetooth & devices → Printers & scanners. <b>RDP:</b> RUN → <code>mstsc</code>.",
+try:"داخل VM: أضف طابعة وهمية؟ إذا ما عندك طابعة حقيقية، أضف أي طابعة شبكة تلقى IPها على شبكتك وجرّب إضافة TCP/IP. بعدها ادخل على VM الثاني عبر AnyDesk من جهازك الحقيقي (نزّله مجانًا من موقعه الرسمي) وجرّب تحريك الماوس والكتابة.",
+mistake:["الوصول عن بُعد لجهاز شخص بدون إذنه أو إبقاء الاتصال مفتوح — مخالفة أمنية ومهنية جسيمة."],
+hw:"اكتب تذكرة نموذجية كاملة لمشكلة طابعة: عنوان + وصف + خطوات + حل + إغلاق."},
+{tag:"المستوى 7 — أمن",dur:"45 دقيقة",t:"الدرس 16 — الأمن: فيروسات وتصيّد وBitLocker",
+goal:"تحمي الأجهزة والناس، وتميّز التصيّد من أول نظرة قبل ما يضغط أحد الرابط.",
+steps:["<b>تصيّد Phishing:</b> إيميل يدّعي إنه من البنك/المدير/مايكروسوفت ويطلب كلمة مرور أو ضغط رابط عاجل. علاماته: استعجال ('خلال 24 ساعة بنقفل حسابك')، رابط شكله غلط (مرّر الماوس فوقه بدون ضغط وشوف العنوان الحقيقي تحت)، إملاء غلط، مرسّل غريب.",
+"<b>التصرف الصحيح:</b> لا تضغط ولا تنزّل مرفقات مجهولة. ابلّغ فريق الأمن. إذا ضغطت وادخلت كلمة مرور: غيّرها فورًا من جهاز نظيف + انقطع كل الجلسات + أبلغ الأمن بنفس الساعة.",
+"<b>Windows Defender:</b> Settings → Privacy & security → Windows Security → Virus & threat protection → Full scan لحماية مجدولة. حدّث تعريفاته يوميًا (التحديثات التلقائية).",
+"<b>فدية Ransomware:</b> ملفات مشفّرة وطلب فدية. التصرف: افصل الجهاز عن الشبكة فورًا (اسحب الكيبل/عطّل Wi-Fi)، لا تدفع، بلّغ الأمن، واسترجاع من نسخة احتياطية.",
+"<b>BitLocker:</b> تشفير كامل لقرص اللابتوب، بدون مفتاح الاسترداد البيانات مغلقة حتى لو انسرق الجهاز. التفعيل: بحث <b>BitLocker</b> → Turn on → احفظ مفتاح الاسترداد (28 رقم) في مكان آمن — بدونها استرجاع البيانات مستحيل."],
+where:"<b>الحماية:</b> <code>ms-settings:windowsdefender</code> من RUN. <b>BitLocker:</b> بحث 'BitLocker'.",
+try:"افتح الإيميلات الأخيرة في بريدك وافحص كل واحد: المرسل الحقيقي؟ الرابط؟ العجلة؟ اكتب حكمك مريب/سليم مع السبب. وفعّل فحص Defender الكامل في VM وصوّر النتيجة.",
+mistake:["إرسال ملف مريب لقسم آخر 'للفحص' أو تحويل إيميل تصيّد برابطه سليم — ارفع بلاغ للأمن بدلًا منه."],
+hw:"ارصد 3 علامات تصيّد في إيميل مثالي (تكتب مثال) — وفعّل Defender Full Scan في VM."},
+{tag:"المستوى 7 — احتراف",dur:"60 دقيقة",t:"الدرس 17 — منهجية الحل + ITIL + توثيق التذاكر",
+goal:"هذي المهارة اللي بتقابلك في كل مقابلة: طريقة تفكير منظمة من سماع المشكلة لإغلاقها.",
+steps:["<b>الخطوات الست الرسمية:</b> (1) <b>اسمع ووثّق</b>: ايش بالضبط صار؟ متى؟ صورة رسالة الخطأ (2) <b>حدّد النطاق</b>: مستخدم واحد ولا الكل؟ (3) <b>جرّب الأساسيات</b>: إعادة تشغيل، كيبل/Wi-Fi، حساب ثاني، جهاز ثاني (4) <b>ابحث عن التغيير</b>: تحديث/برنامج جديد أمس؟ (5) <b>الحل من الأبسط للأعقد</b>: إعداد → إعادة تثبيت برنامج → تعريف → استعادة → فورمات أخيرًا (6) <b>اختبر وأغلق</b>: المستخدم يشتغل فعليًا، والتذكرة موثقة."],
+where:"وثّق كل خطوة في التذكرة أثناء الشغل — مو بعد ما تخلص. التذكرة ملفك القانوني والمهني.",
+try:"طبّق المنهجية على المشروع 2 (النت بالـIP). اكتبه كأنه تذكرة رسمية بست خطوات مرقمة، وخله قالبك.",
+mistake:["الفورمات كأول حل — المدير بيشوفك تحذف بيانات الناس بدل ما تشخّص. الفورمات آخر حل بعد تجربة الأسهل."],
+hw:"حوّل أي مشكلة اليوم مررت بها لأي جهاز لتذكرة بست خطوات."},
+{tag:"المستوى 8 — وظيفة",dur:"45 دقيقة",t:"الدرس 18 — المقابلات والسيرة والتوظيف",
+goal:"حوّل 17 درس والمشاريع الست لعرض توظيفي يقنع مدير الـIT إنك جاهز.",
+steps:["<b>السيرة (صفحة واحدة):</b> Header (اسمك + مدينة + إيميل + لينكدإن) → ملخص سطرين → المهارات (من الدروس: ويندوز، هاردوير، شبكات، AD، M365، تذاكر) → <b>المشاريع العملية الست مع لقطات/لينك</b> → الشهادات (Google IT Support / CompTIA A+ إذا أخذتها) → اللغات.",
+"<b>المقابلة:</b> أكثر 70% من أسئلة L1 سيناريوهات (النت فاصل؟ جهاز بطيء؟) — جرّب عليها بصوت عالٍ مسجل (جوّالك). قاعدة: اشرح خطواتك بالترتيب قبل الحل. واربط كل إجابة بمشروع سويته فعلًا."],
+where:"<b>التقديم:</b> لينكدإن + مواقع التوظيف المحلية + مواقع الشركات مباشرة. تابع مصطلحات البحث: 'Help Desk' و'IT Support' و'دعم فني'.",
+try:"سجّل جوالك 60 ثانية تشرح فيه اختبار الشبكة بثلاث طبقات (الدرس 11). اسمعه. لو الان شرحك واضح — جاهز تقوله بالمقابلة.",
+mistake:["بالغ في السيرة بمهارات ما جرّبتها — سؤال عملي واحد بالمقابلة بيكشفك. اكتب بس اللي سويت تمرينه."],
+hw:"اكتب سيرتك من المشاريع الست + سجّل شرح صوتي لأسئلة المقابلات الخمسة."}
+];
+
+const box=document.getElementById('lessonsBox');
+L.forEach((l,i)=>{
+  const key='itv2_done_'+i;
+  const div=document.createElement('article');div.className='lesson'+(i===0?' open':'');
+  div.innerHTML=`
+  <header onclick="this.parentElement.classList.toggle('open')">
+    <div><span class="tag ${l.tag.includes('شبكات')||l.tag.includes('سيرفرات')?'p':l.tag.includes('وظيفة')?'o':''}">${l.tag}</span>
+    <span class="tag g">⏱ ${l.dur}</span><h3>${l.t}</h3><p style="color:var(--muted)">${l.goal}</p></div>
+    <span style="font-size:22px;color:var(--cyan)">⌄</span>
+  </header>
+  <div class="body">
+    <h4>🎯 الهدف من الدرس (بتطلع منه قادر تسوي ايش؟)</h4><p>${l.goal}</p>
+    <h4>📋 الخطوات — سوِّ بالترتيب حرفيًا</h4><ol class="steps">${l.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+    ${l.where?`<h4>📍 وين تلقاها في ويندوز</h4><p>${l.where}</p>`:''}
+    <div class="mini"><h4 style="margin-top:0;color:var(--green)">🧪 جرّب بنفسك (اللاب)</h4><p>${l.try}</p></div>
+    <div class="note bad"><b>⚠️ أخطاء شائعة:</b> ${l.mistake.join(' ')}</div>
+    <div class="mini" style="border-color:#14532d"><h4 style="margin-top:0;color:var(--green)">✍️ تمرين الإغلاق — لا تنتقل للبعده إلا ما تخلّصه</h4><p>${l.hw}</p></div>
+    <label class="labdone"><input type="checkbox" data-i="${i}" ${localStorage.getItem(key)==='1'?'checked':''}> ✅ خلّصت اللاب والتمرين بنفسي</label>
+  </div>`;
+  box.appendChild(div);
+});
+function upd(){
+  const all=document.querySelectorAll('.labdone input'),done=[...all].filter(x=>x.checked).length;
+  const p=all.length?Math.round(done/all.length*100):0;
+  document.getElementById('fill').style.width=p+'%';
+  document.getElementById('pct').textContent=p+'% تم من المنهج';
+  document.getElementById('count').textContent=`(${done} من ${all.length} دروس خلّصت تمارينها)`;
+}
+document.querySelectorAll('.labdone input').forEach(c=>c.addEventListener('change',e=>{localStorage.setItem('itv2_done_'+e.target.dataset.i,e.target.checked?'1':'0');upd()}));
+upd();
+
+/* ========== Quiz ========== */
+const quiz=[
+{q:"جهاز متصل بالشبكة، ping 8.8.8.8 يشتغل و ping google.com يفشل. المشكلة؟",o:["الكيبل","DNS","الرام ممتلئ","الطابعة"],a:1},
+{q:"IP يبدأ بـ 169.254 يعني؟",o:["الاتصال ممتاز","الجهاز ما أخذ IP من DHCP (عنوان مؤقت)","الشبكة سريعة","مشكلة كرت شاشة"],a:1},
+{q:"أمر يعرض IP والبوابة والـDNS؟",o:["ping","format","ipconfig /all","chkdsk"],a:2},
+{q:"أول خطوة مهنية مع مستخدم غاضب؟",o:["أغلق التذكرة","استمع ووثّق المشكلة","أعد تشغيل جهازه فورًا","حوّله للإدارة"],a:1},
+{q:"الجهاز HDD قديم وبطيء. أكبر ترقية بأقل تكلفة؟",o:["شاشة جديدة","SSD","لوحة مفاتيح","سماعات"],a:1},
+{q:"Active Directory وظيفته الأساسية؟",o:["تحرير فيديو","إدارة حسابات وسياسات مركزية","تصميم مواقع","نسخ احتياطي صور"],a:1},
+{q:"شاشة زرقاء (BSOD) — أول إجراء؟",o:["فورمات","تصوير رمز الخطأ ومراجعة Event Viewer","تغيير الشاشة","شراء جديد"],a:1},
+{q:"إيميل يقول: مستعجل، ادخل كلمة مرورك هنا — من مرسل غريب. هذا؟",o:["شرعي","تصيّد Phishing","تحديث مايكروسوفت","نشرة"],a:1},
+{q:"في ITIL توقف خدمة عن موظف يسمى؟",o:["Change","Incident","Asset","Problem فقط"],a:1},
+{q:"ping البوابة نجح و ping 8.8.8.8 فشل يعني؟",o:["الجهاز سليم وكامل","مشكلة أبعد من شبكتك (راوتر/مزود)","الطابعة معطلة","كلمة المرور منتهية"],a:1},
+];
+let answered=0,correct=0;const qb=document.getElementById('quizBox');
+quiz.forEach((item,qi)=>{
+  const d=document.createElement('div');d.className='quizQ';
+  d.innerHTML=`<b>س${qi+1}. ${item.q}</b><div class="opts">${item.o.map((o,oi)=>`<button class="opt" onclick="ans(this,${qi},${oi})">${o}</button>`).join('')}</div>`;
+  qb.appendChild(d);
+});
+window.ans=function(btn,qi,oi){
+  const p=btn.parentElement;if(p.dataset.done)return;p.dataset.done=1;answered++;
+  p.querySelectorAll('.opt')[quiz[qi].a].classList.add('correct');
+  if(oi===quiz[qi].a)correct++;else btn.classList.add('wrong');
+  document.getElementById('score').textContent=correct+' / 10';
+  if(answered===10)document.getElementById('verdict').textContent=correct>=8?'ممتاز! جاهز لمراحل متقدمة.':correct>=5?'أساس جيد — راجع الدروس اللي أخطأت فيها.':'ارجع للدروس 10 و11 وطبّق الأوامر بنفسك ثم أعد المحاولة.';
+};
+</script>
+<script>
+/* ================== الميزات الجديدة ================== */
+/* --- فيديوهات لكل درس: id حقيقي أو بحث يوتيوب --- */
+const LV=[
+{id:"",q:"what is a computer CPU RAM SSD explained beginners"},
+{id:"",q:"BIOS UEFI boot order explained beginners how computers boot"},
+{id:"UOfKZ7Cj_PI",t:"تثبيت ويندوز 11 في VirtualBox كامل"},
+{id:"",q:"windows device manager update driver rollback explained"},
+{id:"",q:"windows task manager event viewer explained beginners"},
+{id:"",q:"windows services.msc explained print spooler"},
+{id:"",q:"windows 11 system restore create restore point tutorial"},
+{id:"",q:"install ubuntu virtualbox beginners linux terminal commands"},
+{id:"",q:"SSD vs HDD RAM upgrade explained which is faster"},
+{id:"E5bSumTAHZE",t:"بروتوكولات الشبكة DNS وDHCP وغيرها"},
+{id:"e6-TaH5bkjo",t:"DHCP Explained — PowerCert"},
+{id:"",q:"windows server 2022 active directory domain controller lab",list:"PLxTwjzMO9Zf4UPPEwPdWpvnUeV4MJiPr5"},
+{id:"BCw3aA2pai0",t:"انضمام ويندوز 11 للدومين + OU ومستخدمون"},
+{id:"",q:"outlook profile corrupt fix microsoft 365 troubleshooting"},
+{id:"",q:"add network printer windows 11 TCP/IP AnyDesk remote support tutorial"},
+{id:"",q:"phishing email how to spot windows defender full scan"},
+{id:"PeOC16IxKwg",t:"منهجية حل المشاكل Troubleshooting احترافية"},
+{id:"dUzWmm7LGbc",t:"أسئلة مقابلات Help Desk مع الإجابات"},
+];
+const CERT=["Google IT Support: أساسيات الحاسب","CompTIA A+: الإقلاع والبيوس","Google IT Support: أنظمة التشغيل","CompTIA A+: التعريفات","CompTIA A+: استكشاف الأخطاء","CompTIA A+: إدارة ويندوز","Google IT Support: الاستعادة","Linux أساسيات","CompTIA A+: الهاردوير","CompTIA Network+: أساسيات IP","CompTIA Network+: DNS وDHCP","Windows Server / AD أساسيات","Active Directory وGPO","Microsoft 365 Support","Help Desk: الطابعات والتذاكر","Security+: التوعية والحماية","ITIL Foundation: إدارة الحوادث","جاهزية المقابلات"];
+
+const CURATED=[
+{id:"UOfKZ7Cj_PI",t:"تثبيت ويندوز 11 في VirtualBox (كامل)"},
+{id:"E5bSumTAHZE",t:"أساسيات الشبكات والبروتوكولات"},
+{id:"e6-TaH5bkjo",t:"شرح DHCP — PowerCert"},
+{id:"M2QCm933mxI",t:"كيف يعمل DNS + أوامر nslookup"},
+{id:"wKtuVQDu5G8",t:"شرح أمر ipconfig كامل"},
+{id:"sndVKp6o_7M",t:"Active Directory وDHCP وDNS للدعم الفني"},
+{id:"BCw3aA2pai0",t:"دومين لاب: OU ومستخدمون وانضمام كلاينت"},
+{id:"PeOC16IxKwg",t:"منهجية استكشاف الأخطاء الاحترافية"},
+{id:"dUzWmm7LGbc",t:"أسئلة مقابلات Help Desk 2026"},
+];
+function loadYT(el,id,list){
+  el.innerHTML=list?`<iframe allowfullscreen allow="accelerometer; autoplay; encrypted-media; picture-in-picture" src="https://www.youtube-nocookie.com/embed/videoseries?list=${list}"></iframe>`
+  :`<iframe allowfullscreen allow="accelerometer; autoplay; encrypted-media; picture-in-picture" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1"></iframe>`;
+  el.style.cursor="default";
+}
+window.openYT=function(){
+  const v=document.getElementById('ytQuery').value.trim()||"IT help desk tutorial beginners";
+  window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(v),"_blank");
+};
+/* شبكة الفيديوهات العامة */
+const vg=document.getElementById('videoGrid');
+CURATED.forEach(v=>{
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<div class="ytfacade" data-yt="${v.id}"><img loading="lazy" src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt=""><span class="play">▶</span></div><h3 style="margin-top:12px">${v.t}</h3><a class="vidlink" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${v.id}">فتح في يوتيوب ↗</a>`;
+  vg.appendChild(c);
+});
+document.querySelectorAll('.ytfacade[data-yt]').forEach(el=>el.addEventListener('click',()=>loadYT(el,el.dataset.yt,'')));
+
+/* حقن فيديو + شهادة + اختبار في كل درس */
+const LQ=[
+[["المعالج CPU وظيفته؟",["تخزين دائم","تنفيذ العمليات والحسابات بطلبات البرامج","عرض الصورة"],1],["أي مكون يفقد بياناته عند الإطفاء؟",["SSD","RAM","اللوحة الأم"],1],["أرخص ترقية لجهاز HDD بطيء؟",["شاشة","SSD","سماعات"],1]],
+[["أول ما يحدث عند التشغيل؟",["ويندوز يفتح","البيوس يفحص القطع POST"],1],["ترتيب الإقلاع يحدد؟",["لون سطح المكتب","من أي قرص يبدأ النظام"],1],["زر دخول البيوس غالبًا؟",["F1 دائمًا","Del أو F2 حسب الشركة"],1]],
+[["أثناء التثبيت اختر؟",["Upgrade","Custom عند تثبيت نظيف"],1],["بعد التثبيت مباشرة نثبّت؟",["ألعاب","Guest Additions في VM"],1],["Snapshot وظيفتها؟",["حذف الجهاز","حفظ حالة نرجع لها"],1]],
+[["علامة ⚠️ في Device Manager تعني؟",["كل شي سليم","تعريف ناقص أو خربان"],1],["أفضل مصدر للتعريف؟",["برامج سحرية عشوائية","موقع الشركة المصنعة"],1],["Roll Back تعني؟",["حذف ويندوز","رجوع لتعريف سابق"],1]],
+[["أعلى عملية في Task Manager تشير؟",["للمشتبه الرئيسي في البطء","لا شيء"],0],["Event ID يفيدك في؟",["تغيير كلمة المرور","بحث الحل برقم الخطأ"],1],["End task نستخدمها لـ؟",["كل عمليات النظام","برنامج علّق شغّلتَه أنت"],1]],
+[["الحساب العادي يقدر؟",["يثبّت أي شي","لا يثبّت بدون أدمن"],1],["services.msc ل؟",["الشبكة","التحكم في الخدمات مثل الطباعة"],1],["Username جديد بدون مايكروسوفت من؟",["Settings ثم Accounts ثم Other users","البيوس"],0]],
+[["Restore Point ترجّع؟",["ملفات محذوفة","حالة النظام قبل التخريب"],1],["قبل تغيير كبير؟",["فورمات","اعمل نقطة استعادة"],1],["Repair من ISO يفيد عند؟",["ما يفتح ويندوز أصلًا","كسر الشاشة"],0]],
+[["sudo تعني؟",["مستخدم عادي","صلاحية أدمن"],1],["htop هو؟",["متصفح","Task Manager لينكس"],1],["Ctrl+Alt+T في أوبونتو؟",["إطفاء","فتح الطرفية"],1]],
+[["RAM ممتلئ 95% يعني؟",["يحتاج SSD فقط","يحتاج RAM أكثر غالبًا"],1],["DDR4 يركب على فتحة DDR3؟",["نعم","لا — غير متوافقة"],1],["قبل فك اللابتوب؟",["فرّغ الشاحن والكهرباء الساكنة","شغّل الجهاز"],0]],
+[["Default Gateway هو؟",["عنوان موقع قوقل","بوابة خروجك للنت (الراوتر)"],1],["ipconfig يعرض؟",["كلمة المرور","IP والبوابة والDNS"],1],["عنوان 169.254 يعني؟",["عنوان مثالي","ما أخذ IP من DHCP"],1]],
+[["ping 8.8.8.8 نجح و google.com فشل؟",["DNS خربان","الكيبل مقطوع"],0],["DHCP وظيفته؟",["تشفير","توزيع IP تلقائي"],1],["أمر مسح ذاكرة DNS؟",["flushdns","format"],0]],
+[["Desktop Experience في السيرفر يعني؟",["بدون واجهة","مع واجهة رسومية"],1],["ترقية DC تعني؟",["تثبيت لعبة","تحويل السيرفر لمتحكم دومين"],1],["اسم دومين المختبر؟",["google.com","lab.local"],1]],
+[["OU هي؟",["برنامج رسم","وحدة تنظيمية للمستخدمين"],1],["GPO Block Control Panel تفعل؟",["تمنع لوحة التحكم عن المجموعة","تسرّع النت"],0],["gpupdate /force لـ؟",["حذف المستخدمين","تحديث السياسات فورًا"],1]],
+[["Outlook /safe يفيد في؟",["حذف الإيميل","تشخيص إضافة معطلة"],1],["Profile جديد يحل؟",["كسر الشاشة","ملف OST تالف"],1],["ترخيص منتهي يجعل Office؟",["أسرع","قراءة فقط"],1]],
+[["قبل AnyDesk على جهاز مستخدم؟",["ادخل بدون علمه","خذ إذن صريح"],1],["Print Spooler أعد تشغيله من؟",["البيوس","الخدمات services.msc"],1],["عنوان تذكرة جيد مثال؟",["الكمبيوتر خربان","Outlook لا يزامن لحساب X منذ 9 صباحًا"],1]],
+[["إيميل مستعجل يطلب كلمة مرور من مرسل غريب؟",["شرعي","تصيّد غالبًا"],1],["رامسونوير أول تصرف؟",["ادفع الفدية","افصل الجهاز عن الشبكة وبلّغ الأمن"],1],["مفتاح BitLocker ننساه؟",["عادي","لا يمكن استرجاع بدونه"],1]],
+[["أول خطوة منهجية صح؟",["فورمات","اسمع ووثّق وحدّد النطاق"],1],["Incident في ITIL؟",["تعديل مجدول","توقف خدمة فعلي"],1],["متى الفورمات؟",["أول حل","آخر حل بعد الأسهل"],1]],
+[["أقوى سيرة L1 فيها؟",["مهارات لم تجربها","مشاريع عملية موثقة"],1],["في المقابلة اشرح؟",["الحل فقط","خطواتك بالترتيب"],1],["سؤال النت فاصل ابدأ بـ؟",["شراء راوتر","ipconfig وping بثلاث طبقات"],1]]
+];
+document.querySelectorAll('.lesson').forEach((card,i)=>{
+  const body=card.querySelector('.body');if(!body)return;
+  const v=LV[i]||{q:"IT help desk tutorial"};
+  const cert=document.createElement('span');cert.className='cert';cert.textContent='🎓 يغطي: '+CERT[i];
+  body.appendChild(cert);
+  const vb=document.createElement('div');vb.style.marginTop='14px';
+  if(v.id){vb.innerHTML=`<h4 style="margin:0 0 8px">🎬 فيديو الدرس ${v.t?'— '+v.t:''}</h4><div class="ytfacade" data-yt="${v.id}"><img loading="lazy" src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt=""><span class="play">▶</span></div>`;}
+  else if(v.list){vb.innerHTML=`<h4 style="margin:0 0 8px">🎬 قائمة تشغيل يوتيوب للدرس</h4><div class="ytfacade" data-list="${v.list}"><div style="aspect-ratio:16/9;display:grid;place-items:center;font-size:44px">▶</div></div>`;}
+  else{vb.innerHTML=`<h4 style="margin:0 0 6px">🎬 فيديوهات يوتيوب لهذا الدرس</h4><a class="vidlink" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(v.q)}">▶ شاهد على يوتيوب: ${v.q} ↗</a>`;}
+  body.appendChild(vb);
+  const qs=LQ[i];if(!qs)return;
+  const box=document.createElement('div');box.className='lq';
+  box.innerHTML=`<h4 style="margin-top:0;color:var(--cyan)">📝 اختبار الدرس (${qs.length} أسئلة) — اجتازه قبل التالي</h4>`;
+  let doneQ=0,okQ=0;
+  qs.forEach((qq,qi)=>{
+    const qd=document.createElement('div');qd.innerHTML=`<b style="display:block;margin-top:12px">س${qi+1}. ${qq[0]}</b>`;
+    const opts=document.createElement('div');opts.className='opts';
+    qq[1].forEach((o,oi)=>{
+      const b=document.createElement('button');b.className='opt';b.textContent=o;
+      b.onclick=()=>{
+        if(opts.dataset.done)return;opts.dataset.done=1;doneQ++;
+        opts.children[qq[2]].classList.add('correct');
+        if(oi===qq[2]){okQ++;}else b.classList.add('wrong');
+        if(doneQ===qs.length){
+          const pass=okQ>=2;const msg=document.createElement('p');
+          msg.style.marginTop='10px';msg.innerHTML=pass?`✅ نجحت في اختبار الدرس (${okQ}/${qs.length}) — تقدر تتقدم`:`⚠️ درجتك ${okQ}/${qs.length} — راجع الدرس وجرّب اللاب مرة ثانية`;
+          box.appendChild(msg);if(pass)localStorage.setItem('lq_pass_'+i,'1');
+        }
+      };
+      opts.appendChild(b);
+    });
+    qd.appendChild(opts);box.appendChild(qd);
+  });
+  body.appendChild(box);
+});
+document.querySelectorAll('.ytfacade[data-yt]').forEach(el=>{if(!el.dataset.bound){el.dataset.bound=1;el.addEventListener('click',()=>loadYT(el,el.dataset.yt,''));}});
+document.querySelectorAll('.ytfacade[data-list]').forEach(el=>el.addEventListener('click',()=>loadYT(el,'',el.dataset.list)));
+
+/* --- بحث الدروس --- */
+const ls=document.getElementById('lessonSearch');
+if(ls)ls.addEventListener('input',()=>{
+  const t=ls.value.trim();let n=0;
+  document.querySelectorAll('.lesson').forEach(c=>{
+    const hit=!t||c.textContent.toLowerCase().includes(t.toLowerCase());
+    c.style.display=hit?'':'none';if(hit)n++;
+  });
+  document.getElementById('lessonSearchCount').textContent=t?`نتائج البحث: ${n}`:'';
+});
+
+/* --- القاموس --- */
+const GLOSS=[
+["Gateway","البوابة","عنوان الراوتر، مخرج الشبكة المحلية للإنترنت"],
+["DNS","نظام أسماء النطاقات","يترجم اسم الموقع إلى IP"],
+["DHCP","بروتوكول توزيع IP","يوزع عناوين IP والبوابة وDNS تلقائيا"],
+["IP Address","عنوان بروتوكول الإنترنت","رقم يميز الجهاز على الشبكة"],
+["Subnet Mask","قناع الشبكة","يحدد جزء الشبكة وجزء الجهاز في الـIP"],
+["SSID","اسم شبكة الواي فاي","الاسم الذي تراه عند الاتصال بالواي فاي"],
+["LAN","شبكة محلية","أجهزة متصلة في مكان واحد"],
+["WAN","شبكة واسعة","شبكات مربوطة عبر مناطق بعيدة (مثل الإنترنت)"],
+["Router","الراوتر","يوصل الشبكات ويوزع الإنترنت"],
+["Switch","الموزع","يربط أجهزة الشبكة المحلية ببعضها"],
+["Firewall","جدار الحماية","يمنع الاتصالات غير المصرح بها"],
+["VPN","الشبكة الخاصة الافتراضية","نفق آمن مشفر للوصول للشركة من البيت"],
+["Driver","التعريف","ملف يعرف ويندوز على قطعة الهاردوير"],
+["BIOS / UEFI","نظام الإقلاع الأساسي","أول برنامج يعمل عند التشغيل ويفحص القطع"],
+["Boot / Booting","الإقلاع","تسلسل تشغيل الجهاز حتى سطح المكتب"],
+["RAM","الذاكرة المؤقتة","مكتب العمل المؤقت، يفقد بياناته عند الإطفاء"],
+["SSD","قرص الحالة الصلب","تخزين دائم سريع بدون أجزاء متحركة"],
+["CPU","المعالج","مخ الكمبيوتر المنفذ للعمليات"],
+["BSOD","شاشة الموت الزرقاء","انهيار نظام ويندوز برسالة خطأ"],
+["Phishing","التصيد","إيميل مزيف يسرق كلمة المرور"],
+["Malware / Ransomware","برنامج خبيث / فدية","فيروس يشفر الملفات ويطلب فدية"],
+["Ticket","تذكرة دعم","طلب موثق في نظام التذاكر له رقم وأولوية"],
+["SLA","اتفاق مستوى الخدمة","زمن الاستجابة والحل الموعود حسب الأولوية"],
+["Incident","حادث","توقف خدمة فعلي عن مستخدم يحتاج حل عاجل"],
+["Escalation","التصعيد","نقل التذكرة لمستوى أعلى L2/L3 مع توثيق"],
+["Active Directory","الدليل النشط","إدارة حسابات وسياسات موظفي الشركة مركزيا"],
+["Group Policy (GPO)","سياسة المجموعة","إعدادات تدفعها الإدارة لكل الأجهزة"],
+["Domain Controller","متحكم الدومين","السيرفر الذي يدير الدومين وحساباته"],
+["OU","وحدة تنظيمية","مجلد تنظيمي داخل Active Directory"],
+["Remote Desktop (RDP)","سطح المكتب البعيد","التحكم بجهاز آخر عن بعد"],
+["BitLocker","تشفير القرص","يحمي بيانات اللابتوب عند سرقته"],
+["Provisioning","التجهيز","إعداد جهاز جديد للموظف من الصفر"],
+["Patch / Update","تحديث","إصلاح أو تحسين يرسله المطور للنظام"],
+["DHCP Lease","تأجير IP","مدة بقاء الـIP عند الجهاز قبل تجديده"],
+["Static IP","IP ثابت","عنوان IP لا يتغير، يدوي الإعداد"],
+["Default Gateway","البوابة الافتراضية","أول قفزة خارج شبكتك المحلية"],
+["Troubleshooting","استكشاف الأخطاء","منهجية منظمة لتشخيص المشكلة وحلها"],
+["Workstation","محطة العمل","جهاز الموظف المكتبي"],
+];
+const gb=document.getElementById('glossBody');
+function renderGloss(f){
+  gb.innerHTML=GLOSS.filter(g=>!f||g.join(' ').toLowerCase().includes(f.toLowerCase()))
+  .map(g=>`<tr><td><span class="term">${g[0]}</span></td><td style="color:var(--text)">${g[1]}</td><td>${g[2]}</td></tr>`).join('')||'<tr><td colspan="3">لا توجد نتيجة</td></tr>';
+}
+renderGloss('');
+document.getElementById('glossSearch').addEventListener('input',e=>renderGloss(e.target.value.trim()));
+
+/* --- بطاقات المراجعة --- */
+const FC=[
+["ipconfig /all","يعرض: IP الجهاز، قناع الشبكة، البوابة Gateway، وسيرفرات DNS"],
+["ping 8.8.8.8 ثم ping google.com","الأول نجح والثاني فشل = المشكلة DNS"],
+["169.254.x.x","الجهاز ما أخذ IP من DHCP — عنوان مؤقت APIPA"],
+["services.msc","قائمة خدمات ويندوز: تشغيل وإيقاف وإعادة تشغيل (مثل Print Spooler)"],
+["eventvwr","سجلات أحداث ويندوز: ابحث عن Source وEvent ID وقت العطل"],
+["sfc /scannow","فحص وإصلاح ملفات نظام ويندوز التالفة"],
+["DISM RestoreHealth","إصلاح صورة نظام ويندوز نفسها إذا فشل SFC"],
+["Ctrl+Shift+Esc","فتح Task Manager مباشرة لمعرفة مستهلك CPU وRAM"],
+["gpupdate /force","تحديث سياسات Group Policy فورا على الجهاز"],
+["outlook.exe /safe","فتح Outlook بوضع آمن لتشخيص إضافة معطلة"],
+["DHCP مقابل DNS","DHCP يوزع الـIP، وDNS يترجم اسم الموقع إلى IP"],
+["Gateway","عنوان الراوتر — أول قفزة لأي وجهة خارج شبكتك"],
+["Restore Point","حفظ حالة النظام قبل التخريب، يسترجع البرامج والإعدادات لا الملفات"],
+["BitLocker","تشفير قرص اللابتوب كاملا، مفتاح الاسترداد ضروري 28 رقما"],
+["Incident مقابل Problem","Incident توقف حالي، Problem جذر متكرر نمنعه"],
+["أول خطوات النت الفاصل","كيبل/Wi-Fi، ipconfig، ping البوابة، ping 8.8.8.8، DNS"],
+];
+let fci=0,known=new Set(JSON.parse(localStorage.getItem('fc_known')||'[]'));
+function fcShow(){
+  document.getElementById('flashCard').classList.remove('flipped');
+  document.getElementById('fcFront').textContent=FC[fci][0];
+  document.getElementById('fcBack').textContent=FC[fci][1];
+  document.getElementById('fcInfo').textContent=`بطاقة ${fci+1} من ${FC.length} — تعرفها: ${known.size}`;
+}
+window.fcMove=d=>{fci=(fci+d+FC.length)%FC.length;fcShow();};
+window.fcKnown=()=>{known.add(fci);localStorage.setItem('fc_known',JSON.stringify([...known]));fcMove(1);};
+fcShow();
+
+/* --- محاكي السيناريوهات --- */
+const SC=[
+{q:"مستخدم: النت فاصل عندي من اليوم. بجهاز زميله يشتغل.",o:["اشتري له راوتر جديد","تحقق من كيبل/Wi-Fi ثم ipconfig عند جهازه فقط","غيّر DNS شركته كلها"],a:1,why:"واضح أنها مشكلة جهاز واحد: ابدأ محليا بجهازه وتأكد هل عنده IP أصلا."},
+{q:"جهاز بطيء: RAM يصل 96% والقرص HDD قديم عند 100%.",o:["فورمات فورا","أعد برامج بدء التشغيل + رق قرص SSD لاحقا","تجاهل الأمر"],a:1,why:"التشخيص يقول: استهلاك RAM عال وHDD قديم = ترقية SSD ومعالجة برامج البدء."},
+{q:"كل قسم المحاسبة ما يطبع، وباقي الأقسام تطبع عادي.",o:["غيّر طابعة الشركة كلها","تحقق شبكة قسم المحاسبة وخدمة Print Spooler على أجهزتهم","اطلب منهم يطبعون عند قسم آخر اليوم كامل"],a:1,why:"المشكلة محصورة بقسم واحد: طابور طباعة/تعريف على أجهزتهم، لا الطابعة نفسها."},
+{q:"إيميل Outlook لبعض الموظفين واقف، والباقي شغال.",o:["المشكلة عامة في مايكروسوفت","الأجهزة المتضررة فقط: جرّب Profile جديد وoutlook /safe","أعد تثبيت ويندوز للكل"],a:1,why:"نطاق محدود بجهاز معين: ملف Profile تالف هو الأشهر."},
+{q:"مستخدم ضغط رابطا مريبا وأدخل كلمة مروره.",o:["قل له لا مشكلة","غيّر كلمة المرور فورا من جهاز نظيف، اقطع الجلسات، بلّغ الأمن بنفس الساعة","انتظر أسبوعا لترى"],a:1,why:"كل دقيقة تأخير تستغل فيها الجلسة المسروقة."},
+{q:"شاشة زرقاء تتكرر بعد تحديث تعريف كرت شاشة أمس.",o:["اشتر شاشة جديدة","Roll Back للتعريف السابق + راجع Event Viewer","فورمات"],a:1,why:"التغيير الأخير هو المشتبه الأول: ارجع التعريف السابق ووثّق الـEvent ID."},
+];
+let sci=0,scOk=0;
+function scenShow(){
+  const box=document.getElementById('scenBox');const s=SC[sci];
+  document.getElementById('scenScore').textContent=sci?`نتيجتك حتى الآن: ${scOk} من ${sci}`:'';
+  box.innerHTML=`<div class="quizQ"><b>سيناريو ${sci+1} من ${SC.length}: ${s.q}</b><div class="opts">${s.o.map((o,i)=>`<button class="opt" onclick="scenAns(this,${i})">${o}</button>`).join('')}</div><p id="scenWhy" style="display:none;margin-top:12px;color:var(--green)"></p></div>`;
+}
+window.scenAns=(btn,i)=>{
+  const s=SC[sci],box=document.getElementById('scenBox');
+  box.querySelectorAll('.opt')[s.a].classList.add('correct');
+  if(i===s.a)scOk++;else btn.classList.add('wrong');
+  const w=document.getElementById('scenWhy');w.style.display='block';w.textContent='💡 '+s.why;
+  const b=document.createElement('button');b.className='btn';b.style.marginTop='10px';
+  b.textContent=sci<SC.length-1?'السيناريو التالي ←':'إنهاء المحاكاة';
+  b.onclick=()=>{sci++;if(sci>=SC.length){box.innerHTML=`<div class="card" style="text-align:center"><h3>🏁 نتيجتك: ${scOk} من ${SC.length}</h3><p style="color:var(--muted)">${scOk>=5?'جاهز تتعامل مع تذاكر حقيقية!':scOk>=3?'أساس جيد — راجع الدروس الخاطئة وحاول مرة ثانية':'ارجع للدروس الأساسية (10 و11 و5) وطبّق عملي ثم أعد المحاولة'}</p></div>`;document.getElementById('scenScore').textContent='';sci=0;scOk=0;setTimeout(scenShow,4000);}else scenShow();};
+  box.appendChild(b);
+};
+scenShow();
+
+/* --- محاكاة المقابلة --- */
+const IV=[
+["النت فاصل عند مستخدم، ما أول خطواتك؟","كيبل/Wi-Fi ثم ipconfig (هل عنده IP؟ البوابة؟)، أفرّق هل المشكلة عنده فقط أم القسم كله، ثم ping بثلاث طبقات."],
+["الفرق بين DNS وDHCP؟","DHCP يوزع IP والبوابة وDNS تلقائيا، بينما DNS يترجم أسماء المواقع إلى عناوين IP."],
+["مستخدم غاضب ويسب؟ كيف تتعامل؟","أسمعه للنهاية دون مقاطعة، أعيد صياغة المشكلة، أطمئنه وأتفق على موعد متابعة، أوثق كل شيء في التذكرة."],
+["جهاز بطيء جدا، من أين تبدأ؟","Task Manager لأعلى مستهلك CPU وRAM، برامج بدء التشغيل، Defender Scan، ثم حكم: RAM أم SSD أم تنظيف."],
+["كيف تتعامل مع مستخدم نسي كلمة المرور؟","تحقق من هويته أولا، أعد تعيينها من AD، فعّل التغيير عند أول دخول، ووثّق في التذكرة."],
+["ما هي منهجيتك العامة في حل أي مشكلة؟","اسمع ووثق، حدد النطاق، جرّب الأساسيات، ابحث عن التغيير الأخير، حل من الأبسط للأعقد، اختبر وأغلق مع المستخدم."],
+["الفرق بين Incident وProblem في ITIL؟","Incident توقف خدمة حالي يحتاج حل عاجل، وProblem إدارة الجذر المتكرر لمنع التكرار."],
+["كيف تنشئ مستخدما جديدا في شركة؟","من AD: OU القسم المناسب، اسم دخول، كلمة مؤقتة مع إجبار التغيير، إضافة لمجموعات القسم، ثم اختبر دخوله."],
+["متى تستخدم System Restore ومتى Reset PC؟","Restore يرجّع النظام لنقطة سابقة بدون مسح ملفات. Reset يعيد تعيين الجهاز، استخدم Keep files غالبا وRemove everything قبل التسليم."],
+["احكِ عن أصعب مشكلة حللتها في مختبرك.","اربط القصة بمشروع حقيقي سويته (مثال: النت بالـIP أو دومين) واشرح خطوات التشخيص والنتيجة بالأرقام."],
+];
+let ivTimerInt=null;
+window.ivNext=function(){
+  const q=IV[Math.floor(Math.random()*IV.length)];
+  document.getElementById('ivQ').textContent='🎤 '+q[0];
+  document.getElementById('ivAns').textContent='الإجابة النموذجية: '+q[1];
+  document.getElementById('ivAns').style.display='none';
+  document.getElementById('ivTimer').textContent='⏱ 60 ثانية';
+};
+window.ivStart=function(){
+  clearInterval(ivTimerInt);let t=60;
+  ivTimerInt=setInterval(()=>{t--;document.getElementById('ivTimer').textContent='⏱ '+t+' ثانية';if(t<=0){clearInterval(ivTimerInt);document.getElementById('ivTimer').textContent='⏱ انتهى الوقت — راجع الإجابة النموذجية';}},1000);
+};
+ivNext();
+
+/* --- مولّد السيرة --- */
+window.buildCV=function(){
+  const v=id=>document.getElementById(id).value.trim();
+  const done=[...document.querySelectorAll('.labdone input')].filter(x=>x.checked).length;
+  const out=document.getElementById('cvOut');out.style.display='block';
+  out.innerHTML=`<h2 style="color:#111;margin-bottom:2px">${v('cvName')||'الاسم الكامل'}</h2>
+  <p style="color:#555">${v('cvCity')||'المدينة'} • ${v('cvEmail')||'البريد الإلكتروني'} • ${v('cvPhone')||'رقم الجوال'}</p>
+  <hr style="margin:14px 0;border-color:#ddd">
+  <h3 style="color:#111">الهدف المهني</h3><p>فني دعم IT (Help Desk / IT Support) — أكملت منهج عملي كامل (18 درس + 6 مشاريع) على مختبر افتراضي: Windows 11 وWindows Server 2022 مع Active Directory.</p>
+  <h3 style="color:#111;margin-top:14px">المهارات التقنية</h3><p>${v('cvSkills')}</p>
+  <h3 style="color:#111;margin-top:14px">مشاريع عملية منجزة</h3><ul style="margin-right:20px;color:#333">
+  <li>تثبيت Windows 11 وWindows Server في VirtualBox وإعداد Domain Controller باسم lab.local</li>
+  <li>إنشاء مستخدمين ومجموعات وسياسات GPO وانضمام كلاينت للدومين</li>
+  <li>تشخيص مشاكل شبكة (DNS/DHCP/Gateway) بأوامر ipconfig وping</li>
+  <li>إصلاحات ويندوز: تعريفات، Event Viewer، خدمات، استعادة نظام</li>
+  <li>دروس أكملتها عمليا في المنصة: ${done} من 18 درسا (تمرين ولاب)</li></ul>
+  <h3 style="color:#111;margin-top:14px">الشهادات</h3><p>${v('cvCerts')||'Google IT Support Certificate (قيد الإعداد)'}</p>`;
+  out.scrollIntoView({behavior:'smooth'});
+};
+</script>
+</body>
+</html>
