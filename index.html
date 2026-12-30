@@ -105,6 +105,10 @@ th{background:#1d1e1a;color:var(--cyan)}
 .tocchip{border-radius:6px}.tocchip.done{background:#26351f;color:#a3c585;border-color:#3c4c2f}
 .labdone{background:#21291c}
 body.light .btn{background:var(--blue)}
+.catnum{font-family:Consolas,monospace;color:var(--cyan);font-size:13px;letter-spacing:1px}
+.catbar{height:6px;background:var(--card2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.catbar i{display:block;height:100%;background:var(--cyan)}
+.catmeta{color:var(--muted);font-size:13px}
 @media print{body{background:#fff;color:#111}.top,nav,footer,.btn,#extraTools,section:not(#cvSec){display:none!important}.card,.lesson,details{border:1px solid #ccc;background:#fff;color:#111}.lead,p,li,td{color:#333!important}}
 </style>
 </head>
@@ -120,7 +124,7 @@ body.light .btn{background:var(--blue)}
 </div>
 <header class="top"><div class="topin">
 <div class="logo">💻 IT <span>Help Desk</span></div>
-<nav><a href="#start">ابدأ من هنا</a><a href="#lab">مختبرك</a><a href="#plan">خطة 12 أسبوع</a><a href="#lessons">الدروس المفصلة</a><a href="#toolbox">🧰 التطبيقات</a><a href="#videos">🎬 فيديوهات</a><a href="#projects">مشاريع عملية</a><a href="#extra">🎯 تدريب إضافي</a><a href="#quiz">اختبار</a><a href="#job">الوظيفة</a></nav>
+<nav><a href="#home">الرئيسية</a><a href="#start">ابدأ من هنا</a><a href="#lab">مختبرك</a><a href="#plan">خطة 12 أسبوع</a><a href="#lessons">الدروس المفصلة</a><a href="#toolbox">🧰 التطبيقات</a><a href="#videos">🎬 فيديوهات</a><a href="#projects">مشاريع عملية</a><a href="#extra">🎯 تدريب إضافي</a><a href="#quiz">اختبار</a><a href="#job">الوظيفة</a></nav>
 <a class="btn" href="#start">أول خطوة ▶</a>
 </div></header>
 
@@ -133,6 +137,17 @@ body.light .btn{background:var(--blue)}
 <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap">
 <a class="btn" href="#start">🚀 ابدأ الدرس الأول الحين</a><a class="btn alt" href="#projects">شوف المشاريع العملية</a>
 </div>
+</section>
+
+<!-- HOME / CATEGORIES -->
+<section id="home">
+<h2>الرئيسية — كل التصنيفات في مكان واحد</h2>
+<p class="lead">اضغط أي تصنيف وبتروح له مباشرة. التصنيفات التعليمية تفتح لك أول درس ما خلّصته فيها، وتحت كل تصنيف يبين تقدّمك. هذا هو المدخل الأساسي للموقع — كل شي ثاني تلقاه منه.</p>
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px">
+<div><h3 style="margin:0">متابعة التعلم</h3><p style="color:var(--muted);margin:4px 0 0" id="continueInfo">أول درس ما خلّصته بيظهر هنا.</p></div>
+<button class="btn" id="continueBtn" type="button">أكمل من حيث توقفت</button>
+</div>
+<div class="grid" id="catGrid"></div>
 </section>
 
 <!-- HOW TO USE -->
@@ -1140,6 +1155,76 @@ renderApps();
     if(el.closest('.toolbar'))return;
     el.childNodes.forEach(n=>{ if(n.nodeType===3) n.textContent=n.textContent.replace(re,'').replace(/\s{2,}/g,' ').trim(); });
   });
+})();
+</script>
+<script>
+/* ================== الصفحة الرئيسية: التصنيفات ================== */
+(function(){
+  const CATS=[
+    {t:"الأساسيات: كيف يشتغل الكمبيوتر",d:"مكونات الجهاز والبيوس والإقلاع — ابدأ من هنا قبل أي شي",lessons:[0,1]},
+    {t:"ويندوز من الصفر إلى الاحتراف",d:"تثبيت نظيف، تعريفات، مدير المهام، الخدمات، حسابات، واستعادة نظام",lessons:[2,3,4,5,6]},
+    {t:"لينكس والهاردوير",d:"أوبونتو والطرفية، ترقية SSD وRAM، وتشخيص أعطال ما يشتغل",lessons:[7,8]},
+    {t:"الشبكات",d:"IP وSubnet وبوابة، وDNS وDHCP، واختبار النت بثلاث طبقات",lessons:[9,10]},
+    {t:"السيرفر وActive Directory",d:"Windows Server والدومين lab.local ومستخدمون ومجموعات وGPO",lessons:[11,12]},
+    {t:"Microsoft 365 والدعم اليومي",d:"Outlook وطابعات شبكة ودعم عن بعد وأنظمة تذاكر",lessons:[13,14]},
+    {t:"الأمن ومنهجية الحل وITIL",d:"تصيّد وفيروسات وBitLocker، وخطوات حل المشاكل الست",lessons:[15,16]},
+    {t:"الجاهزية للعمل والمقابلات",d:"درس المقابلات والسيرة الذاتية وقسم الوظيفة الكامل",lessons:[17]},
+    {t:"صندوق أدوات التطبيقات",d:"79 تطبيق دعم مصنّف مع AOMEI Partition Assistant وشرح استخدامه",anchor:"toolbox",meta:"79 تطبيقًا"},
+    {t:"المشاريع العملية",d:"ستة مشاريع تثبت جاهزيتك: دومين كامل، نت، طابعة، إيميل",anchor:"projects",meta:"6 مشاريع"},
+    {t:"فيديوهات يوتيوب",d:"فيديوهات مضمّنة وفيديو خاص لكل درس وبحث يوتيوب",anchor:"videos",meta:"شاهد وطبّق"},
+    {t:"خطة 12 أسبوع والمختبر",d:"خطة أسبوع بأسبوع، وتجهيز VirtualBox من أول يوم",anchor:"plan",meta:"خطة + مختبر"},
+    {t:"مركز التدريب",d:"محاكي سيناريوهات، بطاقات مراجعة، قاموس مصطلحات، محاكاة مقابلة",anchor:"extra",meta:"تدرّب أكثر"},
+    {t:"اختبارات وأوامر سريعة",d:"اختبار عام 10 أسئلة وجدول أوامر CMD وويندوز المرجعي",anchor:"quiz",meta:"اختبر نفسك"},
+  ];
+  const grid=document.getElementById('catGrid');
+  const lessonCards=[...document.querySelectorAll('.lesson')];
+  const done=i=>localStorage.getItem('itv2_done_'+i)==='1';
+  function openLesson(i){
+    lessonCards.forEach(c=>c.classList.remove('open'));
+    const card=lessonCards[i];if(!card)return;
+    card.classList.add('open');
+    card.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function goCat(c){
+    if(c.lessons){
+      const next=c.lessons.find(i=>!done(i));
+      openLesson(next!==undefined?next:c.lessons[0]);
+    }else{
+      document.getElementById(c.anchor)?.scrollIntoView({behavior:'smooth'});
+    }
+  }
+  function renderCats(){
+    grid.innerHTML='';
+    CATS.forEach((c,idx)=>{
+      let meta='',bar='';
+      if(c.lessons){
+        const n=c.lessons.filter(done).length;
+        meta=`أنجزت ${n} من ${c.lessons.length} دروس`;
+        bar=`<div class="catbar"><i style="width:${c.lessons.length?n/c.lessons.length*100:0}%"></i></div>`;
+      }else{ meta=c.meta; }
+      const d=document.createElement('div');d.className='card';
+      d.innerHTML=`<span class="catnum">${String(idx+1).padStart(2,'0')}</span><h3 style="margin:8px 0 6px">${c.t}</h3><p style="color:var(--muted);font-size:14.5px">${c.d}</p>${bar}<p class="catmeta">${meta}</p><button type="button" class="btn alt" style="margin-top:8px">افتح التصنيف</button>`;
+      d.querySelector('button').onclick=()=>goCat(c);
+      d.style.cursor='pointer';d.onclick=e=>{if(e.target.tagName!=='BUTTON')goCat(c);};
+      grid.appendChild(d);
+    });
+    const allIdx=CATS.flatMap(c=>c.lessons||[]);
+    const first=allIdx.find(i=>!done(i));
+    const info=document.getElementById('continueInfo');
+    const btn=document.getElementById('continueBtn');
+    if(first!==undefined){
+      const title=lessonCards[first]?.querySelector('h3')?.textContent||'الدرس التالي';
+      info.textContent='الدرس التالي لك: '+title.replace(/^الدرس \d+ — /,'');
+      btn.textContent='أكمل من حيث توقفت';
+      btn.onclick=()=>openLesson(first);
+    }else{
+      info.textContent='أنجزت كل الدروس — وقت المشاريع والتقديم للوظائف.';
+      btn.textContent='انتقل للمشاريع العملية';
+      btn.onclick=()=>document.getElementById('projects').scrollIntoView({behavior:'smooth'});
+    }
+  }
+  renderCats();
+  document.querySelectorAll('.labdone input').forEach(inp=>inp.addEventListener('change',()=>setTimeout(renderCats,60)));
 })();
 </script>
 </body>
