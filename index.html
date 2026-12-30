@@ -63,10 +63,32 @@ label.fl{font-weight:700;font-size:14px;color:var(--muted)}
 .flash .back{display:none}.flash.flipped .front{display:none}.flash.flipped .back{display:block}
 .term{font-family:Consolas,monospace;direction:ltr;color:var(--cyan);font-weight:700}
 @media(max-width:720px){nav{display:none}}
+#readProgress{position:fixed;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--cyan),var(--green));z-index:999;width:0}
+.toolbar{position:fixed;bottom:18px;left:18px;z-index:200;display:flex;flex-direction:column;gap:8px}
+.toolbar button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:18px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.toolbar button:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.toolbar button.on{background:var(--blue);color:#fff}
+body.comfy{line-height:2.15}
+body.comfy p,body.comfy li{font-size:17.5px}
+body.light{--bg:#f4f7fc;--card:#ffffff;--card2:#e9eff9;--line:#cfddf0;--text:#16233d;--muted:#4d5f7d}
+body.light .top{background:rgba(255,255,255,.95)}
+body.light .steps li{color:#1d2c47}body.light code,body.light .kbd{background:#e2e8f5}
+.tocchip{display:inline-block;margin:4px;background:var(--card2);border:1px solid var(--line);color:var(--text);padding:8px 14px;border-radius:999px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.tocchip:hover{border-color:var(--cyan)}
+.tocchip.done{background:#0f3428;color:var(--green);border-color:#14532d}
 @media print{body{background:#fff;color:#111}.top,nav,footer,.btn,#extraTools,section:not(#cvSec){display:none!important}.card,.lesson,details{border:1px solid #ccc;background:#fff;color:#111}.lead,p,li,td{color:#333!important}}
 </style>
 </head>
 <body>
+<div id="readProgress"></div>
+<div class="toolbar" id="toolbar">
+<button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="الرجوع للأعلى">↑</button>
+<button type="button" id="btnFontPlus" title="تكبير الخط">A+</button>
+<button type="button" id="btnFontMinus" title="تصغير الخط">A−</button>
+<button type="button" id="btnComfy" title="وضع القراءة المريح: خط أكبر ومسافات أوسع">🛋️</button>
+<button type="button" id="btnTheme" title="الوضع الفاتح/الداكن">☀️</button>
+<button type="button" onclick="document.getElementById('lessons').scrollIntoView({behavior:'smooth'})" title="فهرس الدروس">☰</button>
+</div>
 <header class="top"><div class="topin">
 <div class="logo">💻 IT <span>Help Desk</span></div>
 <nav><a href="#start">ابدأ من هنا</a><a href="#lab">مختبرك</a><a href="#plan">خطة 12 أسبوع</a><a href="#lessons">الدروس المفصلة</a><a href="#toolbox">🧰 التطبيقات</a><a href="#videos">🎬 فيديوهات</a><a href="#projects">مشاريع عملية</a><a href="#extra">🎯 تدريب إضافي</a><a href="#quiz">اختبار</a><a href="#job">الوظيفة</a></nav>
@@ -173,6 +195,7 @@ label.fl{font-weight:700;font-size:14px;color:var(--muted)}
 <h2>📚 المنهج المفصّل — 18 درس</h2>
 <p class="lead">اضغط على أي درس ويتفتح كامل: الهدف → الخطوات بالترتيب → وين تلقاه في ويندوز → جرّب بنفسك (لاب) → أخطاء شائعة → تمرين. ما خلّصت تمرين الدرس لا تنتقل للبعده.</p>
 <div class="card" style="margin-bottom:18px"><label class="fl" for="lessonSearch">🔍 ابحث في الدروس (مثال: DNS ، طابعة ، Outlook ، ipconfig):</label><input type="text" id="lessonSearch" placeholder="اكتب كلمة للبحث…"><button class="btn alt" onclick="document.getElementById('lessonSearch').value='';document.getElementById('lessonSearch').dispatchEvent(new Event('input'))">إظهار كل الدروس</button> <span id="lessonSearchCount" style="color:var(--muted);margin-right:10px"></span></div>
+<div class="card" style="margin-bottom:18px"><h3 style="margin-bottom:8px">🧭 فهرس سريع — اضغط درس للقفز له مباشرة</h3><div id="lessonTOC"></div><p style="color:var(--muted);font-size:13px;margin-top:8px">الدروس المنجزة تظهر باللون الأخضر ✓ — ما تحتاج تنزل تحت تبحث عنها.</p></div>
 <div id="lessonsBox"></div>
 </section>
 
@@ -1022,6 +1045,60 @@ function renderApps(){
 }
 appSearch.addEventListener('input',renderApps);
 renderApps();
+</script>
+<script>
+/* ================== راحة القراءة والتنقل ================== */
+(function(){
+  // شريط تقدم القراءة
+  const rp=document.getElementById('readProgress');
+  addEventListener('scroll',()=>{
+    const h=document.documentElement;
+    const max=h.scrollHeight-h.clientHeight;
+    rp.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+  },{passive:true});
+
+  // حجم الخط (ينحفظ)
+  let fs=parseInt(localStorage.getItem('ui_font')||'16',10);
+  const applyFs=()=>{document.documentElement.style.fontSize=fs+'px';localStorage.setItem('ui_font',fs);};
+  applyFs();
+  document.getElementById('btnFontPlus').onclick=()=>{fs=Math.min(21,fs+1);applyFs();};
+  document.getElementById('btnFontMinus').onclick=()=>{fs=Math.max(13,fs-1);applyFs();};
+
+  // الوضع المريح
+  const bc=document.getElementById('btnComfy');
+  const setComfy=v=>{document.body.classList.toggle('comfy',v);bc.classList.toggle('on',v);localStorage.setItem('ui_comfy',v?'1':'0');};
+  setComfy(localStorage.getItem('ui_comfy')==='1');
+  bc.onclick=()=>setComfy(!document.body.classList.contains('comfy'));
+
+  // المظهر الفاتح/الداكن
+  const bt=document.getElementById('btnTheme');
+  const setTheme=light=>{document.body.classList.toggle('light',light);bt.textContent=light?'🌙':'☀️';localStorage.setItem('ui_light',light?'1':'0');};
+  setTheme(localStorage.getItem('ui_light')==='1');
+  bt.onclick=()=>setTheme(!document.body.classList.contains('light'));
+
+  // فهرس الدروس السريع
+  const toc=document.getElementById('lessonTOC');
+  const cards=[...document.querySelectorAll('.lesson')];
+  function renderTOC(){
+    toc.innerHTML='';
+    cards.forEach((card,i)=>{
+      const title=card.querySelector('h3')?.textContent||('درس '+(i+1));
+      const done=localStorage.getItem('itv2_done_'+i)==='1';
+      const b=document.createElement('button');b.type='button';b.className='tocchip'+(done?' done':'');
+      b.textContent=(done?'✓ ':'')+title.replace(/^الدرس \d+ — /,'');
+      b.onclick=()=>{
+        cards.forEach(c=>c.classList.remove('open'));
+        card.classList.add('open');
+        card.scrollIntoView({behavior:'smooth',block:'start'});
+      };
+      toc.appendChild(b);
+    });
+  }
+  renderTOC();
+  document.querySelectorAll('.labdone input').forEach(inp=>{
+    inp.addEventListener('change',()=>setTimeout(renderTOC,50));
+  });
+})();
 </script>
 </body>
 </html>
