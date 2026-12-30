@@ -76,6 +76,35 @@ body.light .steps li{color:#1d2c47}body.light code,body.light .kbd{background:#e
 .tocchip{display:inline-block;margin:4px;background:var(--card2);border:1px solid var(--line);color:var(--text);padding:8px 14px;border-radius:999px;font-size:13.5px;cursor:pointer;font-family:inherit}
 .tocchip:hover{border-color:var(--cyan)}
 .tocchip.done{background:#0f3428;color:var(--green);border-color:#14532d}
+/* ===== طابع مختبر مهني: فحمي مطفي + لون واحد، بلا تدرجات ولا توهج ===== */
+:root{--bg:#121311;--card:#1a1b19;--card2:#22231f;--line:#35372f;--text:#ede9df;--muted:#aaa69b;--blue:#c07f24;--cyan:#d9a03f;--green:#7ba05b;--orange:#d9a03f;--red:#c0564a;--r:8px}
+body{background:#121311}
+.hero{background:none;border-bottom:1px solid var(--line)}
+.top{background:rgba(18,19,17,.96);backdrop-filter:none}
+h1,h2{font-family:"Segoe UI",Tahoma,sans-serif;letter-spacing:0}
+h2{border-right:4px solid var(--cyan);padding-right:12px;line-height:1.5}
+h3{font-weight:700}
+.btn{background:var(--blue);color:#171106!important;border-radius:6px;box-shadow:none}
+.btn.alt{background:transparent;color:var(--text)!important;border:1px solid var(--line);border-radius:6px}
+.btn:hover{filter:brightness(1.12)}
+.card,.stat,.quizQ,.lesson,details,.progressBox,.flash{border-radius:8px;box-shadow:none}
+.card:hover,.lesson:hover{transform:none;border-color:#4a4d42}
+.tag{border-radius:3px;background:#26241c;color:var(--cyan);border:1px solid var(--line);font-family:Consolas,monospace;letter-spacing:.2px}
+.tag.g{background:#232b1e;color:#a3c585}.tag.o{background:#2e2513;color:#e3b45e}.tag.p{background:#26241c;color:var(--cyan)}
+.badge{border-radius:4px;background:#1d1e1a;color:var(--cyan);font-family:Consolas,monospace}
+.fill{background:var(--blue)}
+.steps li::before{background:var(--blue);color:#171106;border-radius:4px}
+th{background:#1d1e1a;color:var(--cyan)}
+.ytfacade{border-radius:6px}
+.opt{border-radius:6px}.opt.correct{background:#26351f;border-color:var(--green)}.opt.wrong{background:#38211d;border-color:var(--red)}
+.note{background:#262117;color:#e8cf9a;border-right-color:var(--cyan)}
+.note.ok{background:#21291c;color:#bcd6a4;border-right-color:var(--green)}
+.note.bad{background:#2e1d19;color:#efb3a4;border-right-color:var(--red)}
+.toolbar button{border-radius:8px;box-shadow:none;background:#20211d}
+.toolbar button.on{background:var(--blue);color:#171106}
+.tocchip{border-radius:6px}.tocchip.done{background:#26351f;color:#a3c585;border-color:#3c4c2f}
+.labdone{background:#21291c}
+body.light .btn{background:var(--blue)}
 @media print{body{background:#fff;color:#111}.top,nav,footer,.btn,#extraTools,section:not(#cvSec){display:none!important}.card,.lesson,details{border:1px solid #ccc;background:#fff;color:#111}.lead,p,li,td{color:#333!important}}
 </style>
 </head>
@@ -1097,6 +1126,19 @@ renderApps();
   renderTOC();
   document.querySelectorAll('.labdone input').forEach(inp=>{
     inp.addEventListener('change',()=>setTimeout(renderTOC,50));
+  });
+})();
+</script>
+<script>
+/* إزالة الإيموجي من العناوين والأزرار (مظهر مهني) — أزرار شريط الأدوات ثابتة لأنها أيقونات وظيفية */
+(function(){
+  const re=/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{2B00}-\u{2BFF}]/gu;
+  document.querySelectorAll('h1,h2,h3,summary,.logo,nav a,.badge,.stat').forEach(el=>{
+    el.childNodes.forEach(n=>{ if(n.nodeType===3) n.textContent=n.textContent.replace(re,'').replace(/\s{2,}/g,' ').trim(); });
+  });
+  document.querySelectorAll('.btn:not(.toolbar .btn)').forEach(el=>{
+    if(el.closest('.toolbar'))return;
+    el.childNodes.forEach(n=>{ if(n.nodeType===3) n.textContent=n.textContent.replace(re,'').replace(/\s{2,}/g,' ').trim(); });
   });
 })();
 </script>
